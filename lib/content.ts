@@ -116,11 +116,22 @@ export const fr = {
     hexLabel: "Domaine",
     hexSub: "règles métier",
     hexSms: "SMS · e-mail",
+    pmLoop: "suivi : délais · budget · risques",
   },
+
+  // Cycle d'un projet, détaillé dans la carte « Gestion de projet ».
+  pmFlow: [
+    { t: "Recueil du besoin", s: "ateliers avec le client" },
+    { t: "Spécifications", s: "cahier des charges · maquettes" },
+    { t: "Développement", s: "jalons · revue de code" },
+    { t: "Recette", s: "tests · validation client" },
+    { t: "Mise en production", s: "livraison · support" },
+  ],
 
   skills: [
     {
       title: "Gestion de projet",
+      schema: undefined,
       items: [
         "Planification et suivi des jalons",
         "Analyse et recueil des besoins",
@@ -129,13 +140,37 @@ export const fr = {
         "Amélioration continue",
       ],
     },
-    { title: "Back-end", items: ["Java", "Spring Boot", "Spring Security", "API REST"] },
-    { title: "Front-end", items: ["JSF / PrimeFaces", "JoinFaces", "HTML5", "CSS3", "JavaScript"] },
-    { title: "Architecture", items: ["Hexagonale (Ports & Adapters)", "MVC"] },
-    { title: "Sécurité", items: ["OAuth2", "Keycloak", "JWT", "OWASP"] },
-    { title: "Données & livraison", items: ["MySQL", "PostgreSQL", "Oracle", "GitHub Actions"] },
-    { title: "Conception", items: ["UML", "Merise", "PowerAMC", "Figma"] },
-  ],
+    {
+      title: "Back-end",
+      items: ["Java", "Spring Boot", "Spring Security", "API REST"],
+      schema: [{ t: "API REST", s: "contrôleurs" }, { t: "Spring Boot", s: "services" }, { t: "Domaine", s: "règles métier" }],
+    },
+    {
+      title: "Front-end",
+      items: ["JSF / PrimeFaces", "JoinFaces", "HTML5", "CSS3", "JavaScript"],
+      schema: [{ t: "Écran", s: "PrimeFaces" }, { t: "Bean", s: "état de la vue" }, { t: "Façade", s: "cas d'usage" }],
+    },
+    {
+      title: "Architecture",
+      items: ["Hexagonale (Ports & Adapters)", "MVC"],
+      schema: [{ t: "Adaptateur", s: "entrée" }, { t: "Domaine", s: "Java pur" }, { t: "Adaptateur", s: "sortie" }],
+    },
+    {
+      title: "Sécurité",
+      items: ["OAuth2", "Keycloak", "JWT", "OWASP"],
+      schema: [{ t: "Utilisateur", s: "connexion" }, { t: "Keycloak", s: "OAuth2 · JWT" }, { t: "Application", s: "rôles vérifiés" }],
+    },
+    {
+      title: "Données & livraison",
+      items: ["MySQL", "PostgreSQL", "Oracle", "GitHub Actions"],
+      schema: [{ t: "Dépôt", s: "GitHub" }, { t: "Pipeline", s: "build · tests" }, { t: "Serveur", s: "base SQL" }],
+    },
+    {
+      title: "Conception",
+      items: ["UML", "Merise", "PowerAMC", "Figma"],
+      schema: [{ t: "Besoin", s: "recueil" }, { t: "Modèle", s: "UML · Merise" }, { t: "Maquette", s: "Figma" }],
+    },
+  ] as { title: string; items: string[]; schema?: { t: string; s: string }[] }[],
 
   timelineHead: { kicker: "Parcours", title: "De stagiaire à chef de projet, dans la même maison." },
 

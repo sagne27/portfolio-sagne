@@ -115,12 +115,16 @@ export function Skills({ c }: { c: Content }) {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 rounded-xl border border-line bg-bg/40 px-3 py-4">
+              <PmFlow steps={c.pmFlow} loop={h.pmLoop} />
+            </div>
           </article>
           {rest.map((s, i) => (
             <article key={s.title} data-reveal className="card p-6 transition duration-250 hover:-translate-y-0.75 hover:border-accent">
               <h3 className="mb-4 flex items-baseline gap-2.5 font-head text-[1.06rem] font-semibold">
                 <span className="font-mono text-[0.8rem] text-accent">{String(i + 2).padStart(2, "0")}</span> {s.title}
               </h3>
+              {s.schema && <ProjectSchema id={`skill-${i}`} nodes={s.schema} />}
               <ul className="flex flex-wrap gap-2">
                 {s.items.map((it) => (
                   <li key={it} className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-[0.86rem] text-muted">
@@ -153,6 +157,51 @@ export function Skills({ c }: { c: Content }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* Cycle d'un projet : étapes verticales et boucle de suivi */
+function PmFlow({ steps, loop }: { steps: { t: string; s: string }[]; loop: string }) {
+  const mid = "arr-pm-flow";
+  const h = 50;
+  const gap = 22;
+  const total = steps.length * h + (steps.length - 1) * gap;
+  return (
+    <svg
+      viewBox={`0 0 306 ${total + 8}`}
+      className="diagram mx-auto block w-full max-w-[340px]"
+      role="img"
+      aria-label={steps.map((st) => st.t).join(" → ")}
+    >
+      <defs>
+        <marker id={mid} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10z" className="arrowhead" />
+        </marker>
+      </defs>
+      {steps.map((st, i) => {
+        const y = 4 + i * (h + gap);
+        const cls = i === steps.length - 1 ? "node node-out" : i === 0 ? "node node-core" : "node";
+        return (
+          <g key={st.t}>
+            {i > 0 && <path className="flow" d={`M120 ${y - gap + 2} L120 ${y - 3}`} markerEnd={`url(#${mid})`} />}
+            <g className={cls}>
+              <rect x="4" y={y} width="232" height={h} rx="11" />
+              <text className="t-sub" x="22" y={y + 22} style={{ textAnchor: "start", fill: "var(--accent)" }}>
+                {String(i + 1).padStart(2, "0")}
+              </text>
+              <text className="t-main" x="132" y={y + 22}>{st.t}</text>
+              <text className="t-sub" x="132" y={y + 38}>{st.s}</text>
+            </g>
+          </g>
+        );
+      })}
+      <path
+        className="flow flow-alt"
+        d={`M238 ${total - h / 2 + 4} C 286 ${total - h / 2 + 4}, 286 ${h / 2 + 4}, 240 ${h / 2 + 4}`}
+        markerEnd={`url(#${mid})`}
+      />
+      <text className="t-sub" transform={`translate(290 ${total / 2 + 4}) rotate(90)`}>{loop}</text>
+    </svg>
   );
 }
 

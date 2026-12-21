@@ -102,7 +102,16 @@ export const en: Content = {
     hexLabel: "Domain",
     hexSub: "business rules",
     hexSms: "SMS · e-mail",
+    pmLoop: "tracking: time · budget · risks",
   },
+
+  pmFlow: [
+    { t: "Requirements", s: "client workshops" },
+    { t: "Specifications", s: "specs · mock-ups" },
+    { t: "Development", s: "milestones · code review" },
+    { t: "Acceptance testing", s: "tests · client sign-off" },
+    { t: "Go-live", s: "delivery · support" },
+  ],
 
   skills: [
     {
@@ -115,12 +124,36 @@ export const en: Content = {
         "Continuous improvement",
       ],
     },
-    { title: "Back-end", items: ["Java", "Spring Boot", "Spring Security", "REST APIs"] },
-    { title: "Front-end", items: ["JSF / PrimeFaces", "JoinFaces", "HTML5", "CSS3", "JavaScript"] },
-    { title: "Architecture", items: ["Hexagonal (Ports & Adapters)", "MVC"] },
-    { title: "Security", items: ["OAuth2", "Keycloak", "JWT", "OWASP"] },
-    { title: "Data & delivery", items: ["MySQL", "PostgreSQL", "Oracle", "GitHub Actions"] },
-    { title: "Design", items: ["UML", "Merise", "PowerAMC", "Figma"] },
+    {
+      title: "Back-end",
+      items: ["Java", "Spring Boot", "Spring Security", "REST APIs"],
+      schema: [{ t: "REST API", s: "controllers" }, { t: "Spring Boot", s: "services" }, { t: "Domain", s: "business rules" }],
+    },
+    {
+      title: "Front-end",
+      items: ["JSF / PrimeFaces", "JoinFaces", "HTML5", "CSS3", "JavaScript"],
+      schema: [{ t: "Screen", s: "PrimeFaces" }, { t: "Bean", s: "view state" }, { t: "Facade", s: "use cases" }],
+    },
+    {
+      title: "Architecture",
+      items: ["Hexagonal (Ports & Adapters)", "MVC"],
+      schema: [{ t: "Adapter", s: "inbound" }, { t: "Domain", s: "pure Java" }, { t: "Adapter", s: "outbound" }],
+    },
+    {
+      title: "Security",
+      items: ["OAuth2", "Keycloak", "JWT", "OWASP"],
+      schema: [{ t: "User", s: "sign-in" }, { t: "Keycloak", s: "OAuth2 · JWT" }, { t: "Application", s: "roles checked" }],
+    },
+    {
+      title: "Data & delivery",
+      items: ["MySQL", "PostgreSQL", "Oracle", "GitHub Actions"],
+      schema: [{ t: "Repository", s: "GitHub" }, { t: "Pipeline", s: "build · tests" }, { t: "Server", s: "SQL database" }],
+    },
+    {
+      title: "Design",
+      items: ["UML", "Merise", "PowerAMC", "Figma"],
+      schema: [{ t: "Need", s: "gathering" }, { t: "Model", s: "UML · Merise" }, { t: "Mock-up", s: "Figma" }],
+    },
   ],
 
   timelineHead: { kicker: "Experience", title: "From intern to project manager, in the same company." },
