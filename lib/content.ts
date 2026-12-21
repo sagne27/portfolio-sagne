@@ -38,7 +38,7 @@ export const roadmapSteps = [
 export type Stat = { value: string; count?: number; label: string[] };
 export const stats: Stat[] = [
   { value: "5", count: 5, label: ["ans chez IT Centrex", "(stage compris)"] },
-  { value: "14", count: 14, label: ["projets et services", "développés"] },
+  { value: "15", count: 15, label: ["projets et services", "développés"] },
   { value: "2025", label: ["chef de projet", "informatique"] },
   { value: "Fintech", label: ["écosystème", "GIM-UEMOA"] },
 ];
@@ -122,18 +122,19 @@ export const projects = [
     link: { href: "#gimpay", label: "Voir l'étude de cas" },
   },
   {
+    name: "SMS Banking",
+    tag: "Banque en ligne",
+    meta: "BDT Online",
+    text: "Module SMS Banking de la plateforme de banque en ligne BDT Online.",
+    stack: ["Spring Boot", "SMS"],
+  },
+  {
     name: "BDT Finance",
     tag: "Banque",
     meta: "Trésor public",
-    text: "Gestion et vente des bons et obligations du Trésor public, et module SMS Banking de BDT Online.",
-    stack: ["Spring Boot", "SMS Banking"],
-  },
-  {
-    name: "Suite TimeFlow",
-    tag: "Outils internes",
-    meta: "IT Centrex",
-    text: "TimeFlow (suivi d'activité, validations, congés, planning Gantt), Licentia (clients et licences signées) et un Keycloak commun comme fournisseur d'identité.",
-    stack: ["Spring Boot 3", "JSF / PrimeFaces", "Keycloak", "Docker"],
+    featured: true,
+    text: "Gestion et vente des bons et obligations du Trésor public.",
+    stack: ["Spring Boot", "Titres publics"],
   },
   {
     name: "SynotaV3",
@@ -141,6 +142,14 @@ export const projects = [
     meta: "Scoring",
     text: "Système de notation des entreprises pour l'attribution de prêts bancaires.",
     stack: ["Spring Boot", "JSF / PrimeFaces", "JasperReports"],
+  },
+  {
+    name: "Suite TimeFlow",
+    tag: "Outils internes",
+    meta: "IT Centrex",
+    featured: true,
+    text: "TimeFlow (suivi d'activité, validations, congés, planning Gantt), Licentia (clients et licences signées) et un Keycloak commun comme fournisseur d'identité.",
+    stack: ["Spring Boot 3", "JSF / PrimeFaces", "Keycloak", "Docker"],
   },
   {
     name: "Unic Digital Proxy",

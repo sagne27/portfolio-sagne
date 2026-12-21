@@ -214,7 +214,7 @@ export function Projects() {
           Réalisés chez IT Centrex depuis 2022. Les projets sont présentés sans aucune donnée client ni détail
           interne.
         </SectionHead>
-        <div className="grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-flow-dense gap-4.5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <article
               key={p.name}
