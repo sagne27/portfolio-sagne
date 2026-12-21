@@ -65,7 +65,7 @@ const jsonLd = {
     alumniOf: [{ "@type": "EducationalOrganization", name: "Groupe Cefiat" }],
     knowsAbout: Array.from(new Set(skills.flatMap((s) => s.items))),
     knowsLanguage: ["fr", "en"],
-    sameAs: [person.github],
+    sameAs: [person.linkedin, person.github],
   },
 };
 

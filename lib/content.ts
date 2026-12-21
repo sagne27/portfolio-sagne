@@ -13,6 +13,7 @@ export const person = {
   email: "anicetdylan.ad@gmail.com",
   location: "Yopougon, Abidjan · Côte d'Ivoire",
   github: "https://github.com/sagne27",
+  linkedin: "https://www.linkedin.com/in/anicet-dylan-sagne-a327a7240/",
   description:
     "Chef de projet informatique et développeur Java / Spring Boot à Abidjan. Plateformes fintech, applications bancaires, architecture hexagonale.",
   shareDescription:

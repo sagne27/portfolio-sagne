@@ -439,6 +439,18 @@ export function Contact() {
             {person.email}
           </a>
           <CopyMail email={person.email} />
+          <a
+            className="btn btn-ghost px-6 py-4 text-base max-md:w-full max-md:justify-center"
+            href={person.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden>
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+            </svg>
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
@@ -453,9 +465,14 @@ export function Footer() {
         <p>
           © <Year /> {person.fullName} · {person.role}
         </p>
-        <a href="#top" className="hover:text-accent">
-          Haut de page ↑
-        </a>
+        <div className="flex gap-5">
+          <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+            LinkedIn
+          </a>
+          <a href="#top" className="hover:text-accent">
+            Haut de page ↑
+          </a>
+        </div>
       </div>
     </footer>
   );
