@@ -56,8 +56,8 @@ export function Profile() {
           <h2 className="h2">Le lien entre le client, l&apos;équipe et les délais.</h2>
           <p className="text-[1.04rem] text-muted">
             Chef de projet informatique chez IT Centrex depuis mars 2025, après près de trois ans comme développeur
-            Java / Spring Boot. Co-concepteur, en binôme, de plateformes fintech de l&apos;écosystème GIM-UEMOA et
-            d&apos;applications bancaires en architecture hexagonale.
+            Java / Spring Boot. Chef de projet sur la suite TimeFlow et sur des plateformes GIMpay, je conçois des
+            plateformes fintech, des applications bancaires et des outils d&apos;intégration en architecture hexagonale.
           </p>
           <p className="mt-3.5 text-[1.04rem] text-muted">
             Avoir écrit le code m&apos;aide à le piloter : je sais estimer une tâche, repérer un risque technique tôt
