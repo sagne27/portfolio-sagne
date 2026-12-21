@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N'Dri Anicet Dylan SAGNE - Chef de projet informatique</title>
+  <meta name="description" content="Chef de projet informatique et développeur Java / Spring Boot à Abidjan. Plateformes fintech, applications bancaires, architecture hexagonale.">
+  <meta property="og:title" content="N'Dri Anicet Dylan SAGNE - Chef de projet informatique">
+  <meta property="og:description" content="Du besoin client à la mise en production : coordination d'équipe, Java / Spring Boot, architecture hexagonale.">
+  <meta name="theme-color" content="#0c0f14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%230c0f14'%3EDS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="Retour en haut">
+        <span class="brand__mark">DS</span>
+        <span class="brand__name">Dylan SAGNE</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul id="nav-list">
+          <li><a href="#profil">Profil</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" title="Thème clair ou sombre (T)" aria-label="Passer en thème clair ou sombre">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ACCUEIL -->
+    <section class="hero" id="top">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span> Disponible pour échanger</p>
+          <p class="hero__name">N'Dri Anicet Dylan SAGNE</p>
+          <p class="hero__role">Chef de projet informatique <span>/</span> Développeur Java · Spring Boot</p>
+          <h1 class="hero__title">Du besoin client à la <em>mise en production</em>, sans perdre le fil.</h1>
+          <p class="lead">
+            Plus de cinq ans chez IT Centrex : stagiaire, développeur Java / Spring Boot, puis chef de projet depuis mars 2025.
+            Je coordonne l'équipe, je traduis les besoins en solutions techniques et je veille aux délais et au budget,
+            sur des plateformes fintech et des applications bancaires.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projets">Voir mes projets</a>
+            <a class="btn btn--ghost" href="cv.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+              Télécharger mon CV
+            </a>
+            <a class="btn btn--link" href="#contact">Me contacter</a>
+          </div>
+          <p class="hero__loc">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            Yopougon, Abidjan · Côte d'Ivoire
+          </p>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="roadmap card">
+            <div class="roadmap__head">
+              <span class="mono">sprint.plan</span>
+              <span class="mono roadmap__pct">0 %</span>
+            </div>
+            <ol class="roadmap__steps">
+              <li><span class="mono">01</span> Recueil du besoin</li>
+              <li><span class="mono">02</span> Spécifications</li>
+              <li><span class="mono">03</span> Développement</li>
+              <li><span class="mono">04</span> Recette</li>
+              <li><span class="mono">05</span> Mise en production</li>
+            </ol>
+            <div class="roadmap__bar"><span></span></div>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#profil" aria-label="Aller au profil"><span></span></a>
+    </section>
+
+    <!-- CHIFFRES -->
+    <section class="stats" aria-label="Quelques repères">
+      <div class="container stats__grid">
+        <div class="stat reveal"><strong data-count="5">0</strong><span>ans chez IT Centrex<br>(stage compris)</span></div>
+        <div class="stat reveal"><strong data-count="5">0</strong><span>projets livrés<br>en binôme</span></div>
+        <div class="stat reveal"><strong>2025</strong><span>chef de projet<br>informatique</span></div>
+        <div class="stat reveal"><strong>Fintech</strong><span>écosystème<br>GIM-UEMOA</span></div>
+      </div>
+    </section>
+
+    <!-- PROFIL -->
+    <section class="section" id="profil">
+      <div class="container split">
+        <div class="reveal">
+          <p class="kicker">Profil</p>
+          <h2 class="h2">Le lien entre le client, l'équipe et les délais.</h2>
+          <p class="body">
+            Chef de projet informatique chez IT Centrex depuis mars 2025, après près de trois ans comme développeur
+            Java / Spring Boot. Co-concepteur, en binôme, de plateformes fintech de l'écosystème GIM-UEMOA
+            et d'applications bancaires en architecture hexagonale.
+          </p>
+          <p class="body">
+            Avoir écrit le code m'aide à le piloter : je sais estimer une tâche, repérer un risque technique tôt
+            et parler le même langage que les développeurs comme celui du client.
+          </p>
+          <ul class="values">
+            <li><strong>Organisé</strong> Un planning clair, des jalons suivis, des aléas anticipés.</li>
+            <li><strong>Rigoureux</strong> Des spécifications précises avant la première ligne de code.</li>
+            <li><strong>À l'écoute</strong> Le besoin réel du client guide chaque décision.</li>
+          </ul>
+        </div>
+
+        <div class="liaison card reveal" aria-label="Schéma : le chef de projet relie le client et l'équipe technique">
+          <svg viewBox="0 0 420 340" role="img" aria-hidden="true">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0 0 10 5 0 10z" class="arrowhead"/>
+              </marker>
+            </defs>
+            <path class="flow" d="M118 92 C 160 92, 160 150, 182 160" marker-end="url(#arr)"/>
+            <path class="flow" d="M302 92 C 260 92, 260 150, 238 160" marker-end="url(#arr)"/>
+            <path class="flow flow--alt" d="M210 214 L 210 262" marker-end="url(#arr)"/>
+            <g class="node"><rect x="20" y="66" width="104" height="52" rx="12"/><text x="72" y="90">Client</text><text class="sub" x="72" y="106">besoins</text></g>
+            <g class="node"><rect x="296" y="66" width="104" height="52" rx="12"/><text x="348" y="90">Équipe</text><text class="sub" x="348" y="106">technique</text></g>
+            <g class="node node--core"><rect x="140" y="158" width="140" height="56" rx="14"/><text x="210" y="183">Chef de projet</text><text class="sub" x="210" y="200">coordination</text></g>
+            <g class="node node--out"><rect x="120" y="266" width="180" height="48" rx="12"/><text x="210" y="288">Livraison</text><text class="sub" x="210" y="303">délais · budget · qualité</text></g>
+            <text class="caption" x="210" y="34">spécifier · planifier · suivre</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section class="section section--alt" id="competences">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Compétences</p>
+          <h2 class="h2">Piloter le projet, maîtriser la technique.</h2>
+          <p class="body">Deux casquettes qui se renforcent : la gestion de projet au quotidien et une base technique solide en Java.</p>
+        </div>
+
+        <div class="skills">
+          <article class="skill card reveal">
+            <h3><span class="mono">01</span> Gestion de projet</h3>
+            <ul class="chips">
+              <li>Planification et suivi des jalons</li>
+              <li>Analyse et recueil des besoins</li>
+              <li>Coordination d'équipe</li>
+              <li>Suivi des délais et du budget</li>
+              <li>Amélioration continue</li>
+            </ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">02</span> Back-end</h3>
+            <ul class="chips"><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>API REST</li></ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">03</span> Front-end</h3>
+            <ul class="chips"><li>JSF / PrimeFaces</li><li>JoinFaces</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">04</span> Architecture</h3>
+            <ul class="chips"><li>Hexagonale (Ports &amp; Adapters)</li><li>MVC</li></ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">05</span> Sécurité</h3>
+            <ul class="chips"><li>OAuth2</li><li>Keycloak</li><li>JWT</li><li>OWASP</li></ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">06</span> Données &amp; livraison</h3>
+            <ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>Oracle</li><li>GitHub Actions</li></ul>
+          </article>
+          <article class="skill card reveal">
+            <h3><span class="mono">07</span> Conception</h3>
+            <ul class="chips"><li>UML</li><li>Merise</li><li>PowerAMC</li><li>Figma</li></ul>
+          </article>
+        </div>
+
+        <div class="hexa card reveal">
+          <div class="hexa__text">
+            <p class="kicker">Ma façon de construire</p>
+            <h3 class="h3">Le métier au cœur, la technique autour.</h3>
+            <p class="body">
+              Sur GIMpay et les applications bancaires, les règles métier vivent dans un domaine en Java pur. Écrans, API, base de données et
+              envois de SMS sont des adaptateurs interchangeables : on fait évoluer une brique sans fragiliser les autres.
+            </p>
+          </div>
+          <svg class="hexa__svg" viewBox="0 0 360 300" aria-hidden="true">
+            <polygon class="hex hex--outer" points="180,14 330,98 330,202 180,286 30,202 30,98"/>
+            <polygon class="hex hex--inner" points="180,84 250,122 250,178 180,216 110,178 110,122"/>
+            <text class="hex__label" x="180" y="146">Domaine</text>
+            <text class="hex__sub" x="180" y="164">règles métier</text>
+            <g class="port"><circle cx="30" cy="98" r="5"/><text x="22" y="80" style="text-anchor:start">JSF</text></g>
+            <g class="port"><circle cx="180" cy="14" r="5"/><text x="194" y="10" style="text-anchor:start">API REST</text></g>
+            <g class="port"><circle cx="330" cy="98" r="5"/><text x="338" y="80" style="text-anchor:end">Keycloak</text></g>
+            <g class="port"><circle cx="330" cy="202" r="5"/><text x="338" y="228" style="text-anchor:end">SMS · e-mail</text></g>
+            <g class="port"><circle cx="180" cy="286" r="5"/><text x="194" y="297" style="text-anchor:start">PostgreSQL</text></g>
+            <g class="port"><circle cx="30" cy="202" r="5"/><text x="22" y="228" style="text-anchor:start">Oracle</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section class="section" id="parcours">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Parcours</p>
+          <h2 class="h2">De stagiaire à chef de projet, dans la même maison.</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="tl reveal">
+            <div class="tl__meta"><span class="mono">03/2025 · aujourd'hui</span><span class="badge">CDI</span></div>
+            <div class="tl__body">
+              <h3>Chef de projet informatique</h3>
+              <p class="tl__org">IT Centrex · Abidjan</p>
+              <ul>
+                <li>Coordination de l'équipe de développement : planification, suivi des jalons et ajustement du planning selon les aléas.</li>
+                <li>Recueil et analyse des besoins clients, traduits en spécifications et solutions techniques.</li>
+                <li>Suivi des délais et du budget ; amélioration continue des processus internes de l'équipe.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <div class="tl__meta"><span class="mono">08/2022 · 03/2025</span><span class="badge">CDI</span></div>
+            <div class="tl__body">
+              <h3>Développeur d'applications Java / Spring Boot</h3>
+              <p class="tl__org">IT Centrex · Abidjan</p>
+              <ul>
+                <li>Conception et développement d'applications web conformes au cahier des charges.</li>
+                <li>Évolution d'applications existantes : optimisation du code, mise à niveau des interfaces.</li>
+                <li>Support technique aux utilisateurs : diagnostic des anomalies et résolution des incidents.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <div class="tl__meta"><span class="mono">08/2021 · 08/2022</span><span class="badge">Stage</span></div>
+            <div class="tl__body">
+              <h3>Stagiaire développeur</h3>
+              <p class="tl__org">IT Centrex · Abidjan</p>
+              <ul>
+                <li>Appui opérationnel aux équipes sur des projets clients, sous la supervision d'un développeur.</li>
+                <li>Mise à jour et suivi des données dans les logiciels internes.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="tl reveal">
+            <div class="tl__meta"><span class="mono">01/2020 · 01/2021</span></div>
+            <div class="tl__body">
+              <h3>Opérateur de saisie</h3>
+              <p class="tl__org">MTN · Abidjan</p>
+              <ul>
+                <li>Saisie, contrôle de conformité et correction de données dans les systèmes internes.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PROJETS -->
+    <section class="section section--alt" id="projets">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Projets</p>
+          <h2 class="h2">Des applications qui font tourner la finance et la banque.</h2>
+          <p class="body">Réalisés en binôme chez IT Centrex depuis 2022. Les projets sont présentés sans aucune donnée client ni détail interne.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project card project--featured reveal">
+            <div class="project__top"><span class="tag">Fintech</span><span class="mono">GIM-UEMOA</span></div>
+            <h3>GIMpay</h3>
+            <p>Plateformes fintech de l'écosystème GIM-UEMOA, conçues en architecture hexagonale avec Spring Boot.</p>
+            <ul class="stack"><li>Java</li><li>Spring Boot</li><li>Architecture hexagonale</li></ul>
+          </article>
+          <article class="project card reveal">
+            <div class="project__top"><span class="tag">Banque</span><span class="mono">Trésor public</span></div>
+            <h3>BDT Finance</h3>
+            <p>Gestion et vente des bons et obligations du Trésor public, et module SMS Banking de BDT Online.</p>
+            <ul class="stack"><li>Spring Boot</li><li>SMS Banking</li></ul>
+          </article>
+          <article class="project card reveal">
+            <div class="project__top"><span class="tag">Crédit</span><span class="mono">Scoring</span></div>
+            <h3>SynotaV3</h3>
+            <p>Application de notation pour l'attribution de prêts bancaires.</p>
+            <ul class="stack"><li>Java</li><li>Spring Boot</li></ul>
+          </article>
+          <article class="project card reveal">
+            <div class="project__top"><span class="tag">Communication</span><span class="mono">SMS · e-mail</span></div>
+            <h3>Enotify</h3>
+            <p>Plateforme de gestion et d'envoi de SMS et d'e-mails.</p>
+            <ul class="stack"><li>SMS</li><li>E-mail</li></ul>
+          </article>
+          <article class="project card reveal">
+            <div class="project__top"><span class="tag">Pilotage</span><span class="mono">Interne</span></div>
+            <h3>Gproj</h3>
+            <p>Application de gestion de projet.</p>
+            <ul class="stack"><li>Gestion de projet</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATION -->
+    <section class="section" id="formation">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="kicker">Formation</p>
+          <h2 class="h2">Parcours académique.</h2>
+        </div>
+        <div class="edu">
+          <article class="edu__item card reveal">
+            <span class="mono">À partir d'octobre 2026</span>
+            <h3>Master Génie Logiciel</h3>
+            <p>AGITEL Formation · Abidjan</p>
+          </article>
+          <article class="edu__item card reveal">
+            <span class="mono">2017 · 2020</span>
+            <h3>Licence Génie Logiciel</h3>
+            <p>Groupe Cefiat · Abidjan</p>
+          </article>
+          <article class="edu__item card reveal">
+            <span class="mono">2017</span>
+            <h3>Baccalauréat série D</h3>
+            <p>Lycée Moderne Yopougon Andokoi · Abidjan</p>
+          </article>
+        </div>
+        <p class="extras reveal"><span class="mono">Langues</span> Français courant &nbsp;·&nbsp; <span class="mono">Loisirs</span> Football, lecture, natation</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="container contact__inner reveal">
+        <p class="kicker">Contact</p>
+        <h2 class="contact__title">Un projet à cadrer, une équipe à coordonner ? <em>Parlons-en.</em></h2>
+        <div class="contact__links">
+          <a class="btn btn--primary btn--lg" href="mailto:anicetdylan.ad@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            anicetdylan.ad@gmail.com
+          </a>
+          <button class="btn btn--link" type="button" id="copy-mail">Copier l'adresse</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> N'Dri Anicet Dylan SAGNE · Chef de projet informatique</p>
+      <a href="#top">Haut de page ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
