@@ -24,6 +24,7 @@ export const nav = [
   { href: "#competences", label: "Compétences" },
   { href: "#parcours", label: "Parcours" },
   { href: "#projets", label: "Projets" },
+  { href: "#outils", label: "Outils" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -113,6 +114,7 @@ export const experiences = [
 export const projects = [
   {
     name: "GIMpay",
+    role: "Conception et développement de services ; chef de projet sur certaines plateformes",
     schema: [{ t: "Usager", s: "mobile · web" }, { t: "GIMpay", s: "35 plateformes" }, { t: "Banques", s: "règlement" }],
     tag: "Fintech",
     meta: "GIM-UEMOA",
@@ -122,6 +124,7 @@ export const projects = [
   },
   {
     name: "SMS Banking",
+    role: "Conception et réalisation du module",
     schema: [{ t: "Client", s: "requête SMS" }, { t: "SMS Banking", s: "module" }, { t: "BDT Online", s: "réponse" }],
     tag: "Banque en ligne",
     meta: "BDT Online",
@@ -130,6 +133,7 @@ export const projects = [
   },
   {
     name: "BDT Finance",
+    role: "Conception et réalisation",
     schema: [{ t: "Investisseur", s: "souscription" }, { t: "BDT Finance", s: "titres publics" }, { t: "Trésor", s: "émission" }],
     tag: "Banque",
     meta: "Trésor public",
@@ -139,6 +143,7 @@ export const projects = [
   },
   {
     name: "SynotaV3",
+    role: "Développement",
     schema: [{ t: "Entreprise", s: "dossier" }, { t: "Notation", s: "scoring" }, { t: "Décision", s: "prêt bancaire" }],
     tag: "Crédit",
     meta: "Scoring",
@@ -147,6 +152,7 @@ export const projects = [
   },
   {
     name: "Suite TimeFlow",
+    role: "Chef de projet, conception et développement",
     schema: [{ t: "Keycloak", s: "identité" }, { t: "TimeFlow", s: "activité" }, { t: "Licentia", s: "licences" }],
     tag: "Outils internes",
     meta: "IT Centrex",
@@ -156,6 +162,7 @@ export const projects = [
   },
   {
     name: "Unic Digital Proxy",
+    role: "Développement",
     schema: [{ t: "Canaux", s: "web · mobile" }, { t: "Proxy", s: "services" }, { t: "Banque", s: "cœur bancaire" }],
     tag: "Banque digitale",
     meta: "Services",
@@ -164,6 +171,7 @@ export const projects = [
   },
   {
     name: "Enotify",
+    role: "Développement",
     schema: [{ t: "Métier", s: "événements" }, { t: "Enotify", s: "file d'envoi" }, { t: "Envoi", s: "SMS · e-mail" }],
     tag: "Communication",
     meta: "SMS · e-mail",
@@ -172,6 +180,7 @@ export const projects = [
   },
   {
     name: "Gproj",
+    role: "Développement",
     schema: [{ t: "Projets", s: "tâches" }, { t: "Gproj", s: "suivi" }, { t: "Évaluation", s: "indicateurs" }],
     tag: "Pilotage",
     meta: "Interne",
@@ -180,6 +189,7 @@ export const projects = [
   },
   {
     name: "PowerProject",
+    role: "Développement",
     schema: [{ t: "Équipes", s: "saisie" }, { t: "PowerProject", s: "gestion" }, { t: "Exports", s: "Excel" }],
     tag: "Pilotage",
     meta: "Gestion",
@@ -199,3 +209,57 @@ export const extras = {
   hobbies: "Football, lecture, natation",
 };
 
+
+// Outils créés : description fonctionnelle, sans configuration ni donnée interne.
+export const tools = [
+  {
+    name: "ApiExecutor",
+    tag: "Intégration",
+    meta: "GIMpay",
+    role: "Conception et développement",
+    text: "Moteur générique d'appel d'API : une plateforme lui transmet une configuration et il exécute l'appel vers l'API d'un partenaire, en gérant lui-même l'authentification. Un nouveau partenaire s'intègre par configuration, sans nouveau code.",
+    features: [
+      "Requête décrite par configuration : URL, verbe HTTP, en-têtes, paramètres, corps",
+      "Authentification Basic, Bearer, clé d'API ou OAuth2 (client credentials, code d'autorisation, jeton de rafraîchissement)",
+      "Cache des jetons d'accès pour éviter les authentifications inutiles",
+      "API REST documentée avec OpenAPI (Swagger)",
+    ],
+    stack: ["Java", "Spring Boot", "REST", "OAuth2", "OpenAPI"],
+    schema: {
+      top: { t: "Plateforme métier", s: "appel REST + configuration" },
+      core: "ApiExecutor",
+      steps: [
+        { t: "Configuration", s: "URL · verbe · en-têtes · corps" },
+        { t: "Authentification", s: "Basic · Bearer · clé d'API · OAuth2" },
+        { t: "Exécution", s: "requête HTTP · cache des jetons" },
+      ],
+      bottom: { t: "API partenaire", s: "banque · service tiers" },
+      back: "réponse",
+    },
+  },
+  {
+    name: "DataSync",
+    tag: "Données",
+    meta: "Réplication",
+    role: "Conception et développement",
+    text: "Outil de synchronisation de données entre bases hétérogènes. Des jobs relient une base source à une base destination ; des tâches planifiées répliquent chaque table et n'appliquent que les lignes modifiées.",
+    features: [
+      "Bases Oracle, MySQL, MariaDB, PostgreSQL et SQL Server",
+      "Tâches planifiées par table, avec leur propre intervalle, exécutées en parallèle",
+      "Détection des différences par clé : insertion, mise à jour ou suppression ciblée",
+      "Interface d'administration (jobs, tâches, paramètres) et journal des exécutions",
+    ],
+    stack: ["Java", "Spring Boot", "JDBC", "JSF / PrimeFaces", "Architecture hexagonale"],
+    schema: {
+      top: { t: "Base source", s: "Oracle · MySQL · PostgreSQL…" },
+      core: "DataSync",
+      steps: [
+        { t: "Job", s: "connexions source → destination" },
+        { t: "Tâches planifiées", s: "une par table · intervalle propre" },
+        { t: "Comparaison", s: "par clé · lignes modifiées" },
+      ],
+      bottom: { t: "Base destination", s: "insertion · mise à jour · suppression" },
+      back: "journal d'exécution",
+    },
+  },
+];

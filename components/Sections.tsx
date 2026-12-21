@@ -1,6 +1,6 @@
 import CopyMail from "@/components/CopyMail";
 import Year from "@/components/Year";
-import { education, experiences, extras, person, projects, skills, stats, values } from "@/lib/content";
+import { education, experiences, extras, person, projects, skills, stats, tools, values } from "@/lib/content";
 
 function SectionHead({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
   return (
@@ -234,6 +234,9 @@ export function Projects() {
               <ProjectSchema id={p.name} nodes={p.schema} />
               <h3 className={`mb-2 font-head font-bold tracking-[-0.01em] ${p.featured ? "text-[2rem]" : "text-[1.5rem]"}`}>{p.name}</h3>
               <p className="mb-5 text-[0.97rem] text-muted">{p.text}</p>
+              <p className="mb-5 text-[0.88rem] text-muted">
+                <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">Rôle</span> {p.role}
+              </p>
               <ul className="mt-auto flex flex-wrap gap-1.5">
                 {p.stack.map((t) => (
                   <li key={t} className="rounded-md border border-dashed border-line px-2 py-0.5 font-mono text-[0.76rem] text-faint">
@@ -281,6 +284,115 @@ function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
         ))}
       </svg>
     </div>
+  );
+}
+
+/* ===== Outils créés ===== */
+type Step = { t: string; s: string };
+type ToolSchemaData = { top: Step; core: string; steps: Step[]; bottom: Step; back: string };
+
+function ToolSchema({ id, d }: { id: string; d: ToolSchemaData }) {
+  const mid = `arr-tool-${id.toLowerCase()}`;
+  const marker = `url(#${mid})`;
+  return (
+    <svg
+      viewBox="0 0 380 452"
+      className="diagram mx-auto block w-full max-w-[400px]"
+      role="img"
+      aria-label={`${d.top.t} → ${d.core} (${d.steps.map((x) => x.t).join(", ")}) → ${d.bottom.t}`}
+    >
+      <defs>
+        <marker id={mid} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10z" className="arrowhead" />
+        </marker>
+      </defs>
+      <g className="node">
+        <rect x="40" y="4" width="260" height="52" rx="12" />
+        <text className="t-main" x="170" y="27">{d.top.t}</text>
+        <text className="t-sub" x="170" y="44">{d.top.s}</text>
+      </g>
+      <path className="flow" d="M170 58 L170 84" markerEnd={marker} />
+      <g className="node node-core">
+        <rect x="10" y="88" width="320" height="270" rx="16" />
+      </g>
+      <text className="t-main" x="170" y="116" style={{ fontSize: 16 }}>{d.core}</text>
+      {d.steps.map((st, i) => {
+        const y = 132 + i * 74;
+        return (
+          <g key={st.t}>
+            {i > 0 && <path className="flow" d={`M170 ${y - 20} L170 ${y - 4}`} markerEnd={marker} />}
+            <g className="node">
+              <rect x="30" y={y} width="280" height="54" rx="11" />
+              <text className="t-sub" x="50" y={y + 22} style={{ textAnchor: "start", fill: "var(--accent)" }}>
+                {String(i + 1).padStart(2, "0")}
+              </text>
+              <text className="t-main" x="185" y={y + 24}>{st.t}</text>
+              <text className="t-sub" x="185" y={y + 41}>{st.s}</text>
+            </g>
+          </g>
+        );
+      })}
+      <path className="flow" d="M170 360 L170 386" markerEnd={marker} />
+      <g className="node node-out">
+        <rect x="40" y="390" width="260" height="52" rx="12" />
+        <text className="t-main" x="170" y="413">{d.bottom.t}</text>
+        <text className="t-sub" x="170" y="430">{d.bottom.s}</text>
+      </g>
+      <path className="flow flow-alt" d="M302 416 C 362 416, 362 30, 304 30" markerEnd={marker} />
+      <text className="t-sub" transform="translate(368 223) rotate(90)">{d.back}</text>
+    </svg>
+  );
+}
+
+export function Tools() {
+  return (
+    <section id="outils" className="py-28 max-md:py-20">
+      <div className="container-site">
+        <SectionHead kicker="Outils" title="Des outils créés pour les équipes et les plateformes.">
+          Des briques réutilisables que j&apos;ai conçues pour intégrer plus vite et fiabiliser les échanges de données.
+        </SectionHead>
+        <div className="grid gap-6">
+          {tools.map((t) => (
+            <article
+              key={t.name}
+              data-reveal
+              className="card grid items-center gap-10 p-8 max-md:gap-7 max-md:p-4.5 lg:grid-cols-[1fr_400px] [background:radial-gradient(110%_110%_at_100%_0%,var(--accent-soft),transparent_55%),var(--surface)]"
+            >
+              <div>
+                <div className="mb-4.5 flex items-center gap-3">
+                  <span className="rounded-md bg-accent-soft px-2.5 py-1 font-mono text-[0.75rem] font-medium tracking-[0.08em] text-accent uppercase">
+                    {t.tag}
+                  </span>
+                  <span className="font-mono text-[0.8rem] text-faint">{t.meta}</span>
+                </div>
+                <h3 className="mb-2 font-head text-[2rem] font-bold tracking-[-0.01em]">{t.name}</h3>
+                <p className="mb-4 text-[0.98rem] text-muted">{t.text}</p>
+                <p className="mb-5 text-[0.88rem] text-muted">
+                  <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">Rôle</span> {t.role}
+                </p>
+                <ul className="mb-6 grid gap-2">
+                  {t.features.map((f) => (
+                    <li key={f} className="relative pl-5 text-[0.93rem] text-muted before:absolute before:top-[0.6em] before:left-0 before:size-1.5 before:rounded-full before:bg-accent">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="flex flex-wrap gap-1.5">
+                  {t.stack.map((x) => (
+                    <li key={x} className="rounded-md border border-dashed border-line px-2 py-0.5 font-mono text-[0.76rem] text-faint">
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-line bg-bg/40 p-4 max-md:-mx-1.5 max-md:border-0 max-md:bg-transparent max-md:p-0">
+                <ToolSchema id={t.name} d={t.schema} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
