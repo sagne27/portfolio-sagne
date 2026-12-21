@@ -1,7 +1,7 @@
 import Animations from "@/components/Animations";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import { CaseStudy, Contact, Education, Footer, Profile, Projects, Skills, Stats, Timeline } from "@/components/Sections";
+import { Contact, Education, Footer, Profile, Projects, Skills, Stats, Timeline } from "@/components/Sections";
 
 export default function Home() {
   return (
@@ -20,7 +20,6 @@ export default function Home() {
         <Skills />
         <Timeline />
         <Projects />
-        <CaseStudy />
         <Education />
         <Contact />
       </main>

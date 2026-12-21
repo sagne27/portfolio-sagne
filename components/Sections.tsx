@@ -1,6 +1,6 @@
 import CopyMail from "@/components/CopyMail";
 import Year from "@/components/Year";
-import { caseStudy, education, experiences, extras, person, projects, skills, stats, values } from "@/lib/content";
+import { education, experiences, extras, person, projects, skills, stats, values } from "@/lib/content";
 
 function SectionHead({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
   return (
@@ -234,11 +234,6 @@ export function Projects() {
               <ProjectSchema id={p.name} nodes={p.schema} />
               <h3 className={`mb-2 font-head font-bold tracking-[-0.01em] ${p.featured ? "text-[2rem]" : "text-[1.5rem]"}`}>{p.name}</h3>
               <p className="mb-5 text-[0.97rem] text-muted">{p.text}</p>
-              {"link" in p && p.link && (
-                <a href={p.link.href} className="mb-5 inline-flex items-center gap-1.5 self-start text-[0.92rem] font-semibold text-accent hover:underline">
-                  {p.link.label} <span aria-hidden>→</span>
-                </a>
-              )}
               <ul className="mt-auto flex flex-wrap gap-1.5">
                 {p.stack.map((t) => (
                   <li key={t} className="rounded-md border border-dashed border-line px-2 py-0.5 font-mono text-[0.76rem] text-faint">
@@ -286,87 +281,6 @@ function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
         ))}
       </svg>
     </div>
-  );
-}
-
-/* ===== Étude de cas GIMpay ===== */
-export function CaseStudy() {
-  return (
-    <section id="gimpay" className="relative overflow-hidden py-28 max-md:py-20">
-      <div aria-hidden className="grid-bg [mask-image:radial-gradient(ellipse_70%_50%_at_80%_10%,#000_0%,transparent_70%)]" />
-      <div className="container-site relative">
-        <SectionHead kicker="Étude de cas" title={caseStudy.title}>
-          {caseStudy.intro}
-        </SectionHead>
-
-        <div className="mb-14 grid grid-cols-2 gap-4.5 lg:grid-cols-4">
-          {caseStudy.figures.map((f) => (
-            <div key={f.label} data-reveal className="card p-6">
-              <strong
-                {...(f.count ? { "data-count": f.count } : {})}
-                className="mb-1 block font-head text-[2.4rem] leading-none font-bold tracking-[-0.02em] text-accent"
-              >
-                {f.value}
-              </strong>
-              <span className="text-[0.9rem] text-muted">{f.label}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <ol data-steps className="relative grid gap-3.5">
-            {caseStudy.steps.map((st, i) => (
-              <li key={st.title} data-reveal className="card flex gap-5 p-5.5">
-                <span className="grid size-10 shrink-0 place-items-center rounded-full border border-accent bg-accent-soft font-mono text-[0.85rem] text-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="mb-1 font-head text-[1.08rem] font-semibold">{st.title}</h3>
-                  <p className="text-[0.95rem] text-muted">{st.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div className="grid content-start gap-8">
-            <div data-reveal>
-              <p className="kicker">Services que j&apos;ai développés</p>
-              <ul className="grid gap-2.5">
-                {caseStudy.services.map((sv) => (
-                  <li key={sv.name} className="rounded-xl border border-line bg-surface px-4 py-3">
-                    <span className="block font-head text-[0.98rem] font-semibold">{sv.name}</span>
-                    <span className="text-[0.88rem] text-muted">{sv.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal>
-              <p className="kicker">Domaines couverts</p>
-              <ul className="flex flex-wrap gap-2">
-                {caseStudy.domains.map((d) => (
-                  <li key={d} className="rounded-full border border-line bg-surface px-3 py-1.5 text-[0.86rem] text-muted">
-                    {d}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal>
-              <p className="kicker">Outils et méthodes</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {caseStudy.tools.map((t) => (
-                  <li key={t} className="rounded-md border border-dashed border-line px-2 py-0.5 font-mono text-[0.78rem] text-faint">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p data-reveal className="rounded-r-xl border-l-2 border-warm bg-surface px-4.5 py-3.5 text-[0.9rem] text-muted">
-              Mission réalisée chez IT Centrex. Aucun résultat de la revue ni aucune donnée du programme n&apos;est présenté ici.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
   );
 }
 

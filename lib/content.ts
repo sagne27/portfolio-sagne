@@ -79,7 +79,6 @@ export const experiences = [
       "Coordination de l'équipe de développement : planification, suivi des jalons et ajustement du planning selon les aléas.",
       "Recueil et analyse des besoins clients, traduits en spécifications et solutions techniques.",
       "Suivi des délais et du budget ; amélioration continue des processus internes de l'équipe.",
-      "Revue de fin de programme GIMpay : 35 plateformes, près de 1 000 tests, dossiers de livraison, cahiers de recette et guides utilisateurs.",
     ],
   },
   {
@@ -118,9 +117,8 @@ export const projects = [
     tag: "Fintech",
     meta: "GIM-UEMOA",
     featured: true,
-    text: "Programme fintech de l'écosystème GIM-UEMOA : 35 plateformes en architecture hexagonale avec Spring Boot. J'ai développé plusieurs de ses services et mené la revue de fin de programme.",
+    text: "Programme fintech de l'écosystème GIM-UEMOA : 35 plateformes en architecture hexagonale avec Spring Boot. J'en ai développé plusieurs services : référentiel des contributeurs (GIMregistrar), SDK Java, archivage, back-office unifié, registre des émetteurs et coffre de jetons (Token Vault).",
     stack: ["Java", "Spring Boot", "Architecture hexagonale", "Keycloak"],
-    link: { href: "#gimpay", label: "Voir l'étude de cas" },
   },
   {
     name: "SMS Banking",
@@ -201,60 +199,3 @@ export const extras = {
   hobbies: "Football, lecture, natation",
 };
 
-// Étude de cas GIMpay : uniquement des éléments publiables (aucun résultat de revue, aucune donnée client).
-export const caseStudy = {
-  title: "GIMpay : la revue de fin de programme",
-  intro:
-    "GIMpay réunit les plateformes fintech de l'écosystème GIM-UEMOA. En fin de programme, j'ai mené la revue de l'ensemble des livrables pour la direction du programme : vérifier ce qui est livré, le prouver par des tests et organiser la suite.",
-  figures: [
-    { value: "35", count: 35, label: "plateformes revues" },
-    { value: "~1 000", label: "tests écrits ou repris" },
-    { value: "17", count: 17, label: "cahiers de recette" },
-    { value: "18", count: 18, label: "guides utilisateurs" },
-  ],
-  steps: [
-    {
-      title: "Revue de code et tests",
-      text: "Une revue de code par plateforme. Chaque anomalie est démontrée par un test automatisé qui échoue tant qu'elle n'est pas corrigée.",
-    },
-    {
-      title: "Dossiers de livraison",
-      text: "Pour chaque plateforme : fiche de synthèse, spécifications avec diagrammes UML, registres de tests unitaires, d'intégration et de charge (JMeter).",
-    },
-    {
-      title: "Suivi et vérification",
-      text: "Registre consolidé, rapprochement avec le journal de recette, réexécution des tests sur les dernières versions du code à chaque étape.",
-    },
-    {
-      title: "Recette et documentation",
-      text: "Cahiers de recette par application, guides utilisateurs au format client (PDF et Word) produits à partir d'une source unique.",
-    },
-    {
-      title: "Plan de remédiation",
-      text: "Synthèse transverse pour la direction du programme : thèmes communs, priorités et plan d'action pour les équipes projet.",
-    },
-  ],
-  services: [
-    { name: "GIMregistrar", text: "Référentiel des contributeurs : services, devises, tarifs et frais par pays." },
-    { name: "GIMpay Java SDK", text: "SDK Java 17 pour intégrer les services de paiement GIMpay." },
-    { name: "GIMarchivage", text: "Archivage de fichiers et de répertoires." },
-    { name: "Back-office unifié", text: "Back-office commun aux plateformes GIMpay." },
-    { name: "DSC Registre émetteurs", text: "Registre des émetteurs du service de découverte." },
-    { name: "Token Vault", text: "Coffre de jetons d'identité et gestion de leur expiration." },
-  ],
-  domains: [
-    "Paiement et portefeuilles",
-    "KYC et identité numérique",
-    "Tokenisation",
-    "Émission de cartes et cartes virtuelles",
-    "Back-office financier",
-    "Fidélité",
-    "Consentement",
-    "Notifications SMS et e-mail",
-    "Archivage de documents",
-    "Gestion des terminaux",
-    "Facturation",
-    "Sécurité et habilitations",
-  ],
-  tools: ["Spring Boot", "JUnit", "Tests d'intégration", "JMeter", "Keycloak", "Maven", "Git", "UML"],
-};
