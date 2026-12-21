@@ -103,6 +103,30 @@ export const en: Content = {
     hexSub: "business rules",
     hexSms: "SMS · e-mail",
     pmLoop: "tracking: time · budget · risks",
+    arch: {
+      hexTitle: "Hexagonal architecture",
+      mvcTitle: "MVC",
+      ring: "Adapters",
+      ringSub: "Spring Boot · JPA · JSF",
+      domain: "Domain",
+      domainSub: "pure Java",
+      portIn: "port in",
+      portOut: "port out",
+      left: [{ t: "User", s: "browser" }, { t: "System", s: "REST call" }],
+      right: [{ t: "Database", s: "SQL" }, { t: "Partner", s: "SMS · API" }],
+      hexLabel: "Hexagonal architecture: the domain at the centre, surrounded by ports and adapters",
+      mvc: {
+        user: { t: "User", s: "browser" },
+        ctrl: { t: "Controller", s: "managed bean" },
+        view: { t: "View", s: ".xhtml page" },
+        model: { t: "Model", s: "entities · logic" },
+        click: "click",
+        action: "action",
+        update: "updates",
+        data: "data",
+      },
+      mvcLabel: "MVC: the view sends the action to the controller, which updates the model, whose data flows back to the view",
+    },
   },
 
   pmFlow: [
@@ -137,7 +161,7 @@ export const en: Content = {
     {
       title: "Architecture",
       items: ["Hexagonal (Ports & Adapters)", "MVC"],
-      schema: [{ t: "Adapter", s: "inbound" }, { t: "Domain", s: "pure Java" }, { t: "Adapter", s: "outbound" }],
+      kind: "arch",
     },
     {
       title: "Security",

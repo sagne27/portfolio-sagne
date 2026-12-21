@@ -117,6 +117,30 @@ export const fr = {
     hexSub: "règles métier",
     hexSms: "SMS · e-mail",
     pmLoop: "suivi : délais · budget · risques",
+    arch: {
+      hexTitle: "Architecture hexagonale",
+      mvcTitle: "MVC",
+      ring: "Adaptateurs",
+      ringSub: "Spring Boot · JPA · JSF",
+      domain: "Domaine",
+      domainSub: "Java pur",
+      portIn: "port in",
+      portOut: "port out",
+      left: [{ t: "Utilisateur", s: "navigateur" }, { t: "Système", s: "appel REST" }],
+      right: [{ t: "Base", s: "SQL" }, { t: "Partenaire", s: "SMS · API" }],
+      hexLabel: "Architecture hexagonale : le domaine au centre, entouré de ports et d'adaptateurs",
+      mvc: {
+        user: { t: "Utilisateur", s: "navigateur" },
+        ctrl: { t: "Contrôleur", s: "managed bean" },
+        view: { t: "Vue", s: "page .xhtml" },
+        model: { t: "Modèle", s: "entités · services" },
+        click: "clic",
+        action: "action",
+        update: "met à jour",
+        data: "données",
+      },
+      mvcLabel: "MVC : la vue transmet l'action au contrôleur, qui met à jour le modèle, dont les données reviennent à la vue",
+    },
   },
 
   // Cycle d'un projet, détaillé dans la carte « Gestion de projet ».
@@ -153,7 +177,7 @@ export const fr = {
     {
       title: "Architecture",
       items: ["Hexagonale (Ports & Adapters)", "MVC"],
-      schema: [{ t: "Adaptateur", s: "entrée" }, { t: "Domaine", s: "Java pur" }, { t: "Adaptateur", s: "sortie" }],
+      kind: "arch",
     },
     {
       title: "Sécurité",
@@ -170,7 +194,7 @@ export const fr = {
       items: ["UML", "Merise", "PowerAMC", "Figma"],
       schema: [{ t: "Besoin", s: "recueil" }, { t: "Modèle", s: "UML · Merise" }, { t: "Maquette", s: "Figma" }],
     },
-  ] as { title: string; items: string[]; schema?: { t: string; s: string }[] }[],
+  ] as { title: string; items: string[]; schema?: { t: string; s: string }[]; kind?: "arch" }[],
 
   timelineHead: { kicker: "Parcours", title: "De stagiaire à chef de projet, dans la même maison." },
 

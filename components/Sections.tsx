@@ -120,11 +120,27 @@ export function Skills({ c }: { c: Content }) {
             </div>
           </article>
           {rest.map((s, i) => (
-            <article key={s.title} data-reveal className="card p-6 transition duration-250 hover:-translate-y-0.75 hover:border-accent">
+            <article
+              key={s.title}
+              data-reveal
+              className={`card p-6 transition duration-250 hover:-translate-y-0.75 hover:border-accent ${s.kind === "arch" ? "lg:col-span-2" : ""}`}
+            >
               <h3 className="mb-4 flex items-baseline gap-2.5 font-head text-[1.06rem] font-semibold">
                 <span className="font-mono text-[0.8rem] text-accent">{String(i + 2).padStart(2, "0")}</span> {s.title}
               </h3>
               {s.schema && <ProjectSchema id={`skill-${i}`} nodes={s.schema} />}
+              {s.kind === "arch" && (
+                <div className="mb-5 grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+                  <figure className="rounded-xl border border-line bg-bg/40 px-3 py-3.5 max-md:-mx-3 max-md:px-1.5">
+                    <figcaption className="mb-2 font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">{h.arch.hexTitle}</figcaption>
+                    <HexDiagram a={h.arch} />
+                  </figure>
+                  <figure className="rounded-xl border border-line bg-bg/40 px-3 py-3.5 max-md:-mx-3 max-md:px-1.5">
+                    <figcaption className="mb-2 font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">{h.arch.mvcTitle}</figcaption>
+                    <MvcDiagram a={h.arch} />
+                  </figure>
+                </div>
+              )}
               <ul className="flex flex-wrap gap-2">
                 {s.items.map((it) => (
                   <li key={it} className="rounded-full border border-line bg-surface-2 px-3 py-1.5 text-[0.86rem] text-muted">
@@ -157,6 +173,82 @@ export function Skills({ c }: { c: Content }) {
         </div>
       </div>
     </section>
+  );
+}
+
+/* Architecture hexagonale détaillée : domaine, ports, adaptateurs et monde extérieur */
+type Arch = Content["skillsHead"]["arch"];
+type Box = { t: string; s: string };
+
+function SvgNode({ x, y, w, h = 44, n, cls = "node" }: { x: number; y: number; w: number; h?: number; n: Box; cls?: string }) {
+  return (
+    <g className={cls}>
+      <rect x={x} y={y} width={w} height={h} rx="10" />
+      <text className="t-main" x={x + w / 2} y={y + 19}>{n.t}</text>
+      <text className="t-sub" x={x + w / 2} y={y + 35}>{n.s}</text>
+    </g>
+  );
+}
+
+function HexDiagram({ a }: { a: Arch }) {
+  const m = "url(#arr-hex)";
+  return (
+    <svg viewBox="0 0 440 300" className="diagram mx-auto block w-full max-w-[440px]" role="img" aria-label={a.hexLabel}>
+      <defs>
+        <marker id="arr-hex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10z" className="arrowhead" />
+        </marker>
+      </defs>
+      <polygon className="hex hex-outer" points="110,150 165,50 275,50 330,150 275,250 165,250" />
+      <polygon className="hex hex-inner" points="155,150 188,96 252,96 285,150 252,204 188,204" />
+      <text className="t-main" x="220" y="76">{a.ring}</text>
+      <text className="t-sub" x="220" y="232">{a.ringSub}</text>
+      <text className="hex-label" x="220" y="146">{a.domain}</text>
+      <text className="t-sub" x="220" y="163">{a.domainSub}</text>
+      <g className="node node-core">
+        <rect x="118" y="139" width="56" height="22" rx="11" />
+        <text className="t-sub" x="146" y="154">{a.portIn}</text>
+      </g>
+      <g className="node node-core">
+        <rect x="266" y="139" width="56" height="22" rx="11" />
+        <text className="t-sub" x="294" y="154">{a.portOut}</text>
+      </g>
+      <SvgNode x={0} y={52} w={100} n={a.left[0]} />
+      <SvgNode x={0} y={204} w={100} n={a.left[1]} />
+      <SvgNode x={340} y={52} w={100} n={a.right[0]} cls="node node-out" />
+      <SvgNode x={340} y={204} w={100} n={a.right[1]} cls="node node-out" />
+      <path className="flow" d="M101 74 C 114 74, 104 150, 115 150" markerEnd={m} />
+      <path className="flow" d="M101 226 C 114 226, 104 150, 115 150" markerEnd={m} />
+      <path className="flow flow-alt" d="M323 150 C 334 150, 326 74, 337 74" markerEnd={m} />
+      <path className="flow flow-alt" d="M323 150 C 334 150, 326 226, 337 226" markerEnd={m} />
+    </svg>
+  );
+}
+
+/* MVC : utilisateur → vue → contrôleur → modèle → vue */
+function MvcDiagram({ a }: { a: Arch }) {
+  const v = a.mvc;
+  const m = "url(#arr-mvc)";
+  return (
+    <svg viewBox="0 0 360 220" className="diagram mx-auto block w-full max-w-[400px]" role="img" aria-label={a.mvcLabel}>
+      <defs>
+        <marker id="arr-mvc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10z" className="arrowhead" />
+        </marker>
+      </defs>
+      <SvgNode x={0} y={8} w={100} h={46} n={v.user} />
+      <SvgNode x={130} y={8} w={120} h={46} n={v.ctrl} cls="node node-core" />
+      <SvgNode x={0} y={166} w={110} h={46} n={v.view} />
+      <SvgNode x={238} y={166} w={122} h={46} n={v.model} cls="node node-out" />
+      <path className="flow" d="M50 56 L50 162" markerEnd={m} />
+      <text className="t-sub" x="58" y="113" style={{ textAnchor: "start" }}>{v.click}</text>
+      <path className="flow" d="M100 166 L162 58" markerEnd={m} />
+      <text className="t-sub" x="140" y="118" style={{ textAnchor: "start" }}>{v.action}</text>
+      <path className="flow" d="M222 56 L280 162" markerEnd={m} />
+      <text className="t-sub" x="260" y="104" style={{ textAnchor: "start" }}>{v.update}</text>
+      <path className="flow flow-alt" d="M236 189 L114 189" markerEnd={m} />
+      <text className="t-sub" x="175" y="181">{v.data}</text>
+    </svg>
   );
 }
 
