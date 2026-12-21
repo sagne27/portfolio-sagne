@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/* ===== Thèmes (sombre par défaut, clair via data-theme) ===== */
+:root {
+  --bg: #0c0f14;
+  --bg-alt: #10141b;
+  --surface: #151a22;
+  --surface-2: #1b212b;
+  --line: #252d39;
+  --text: #e8ecf2;
+  --muted: #9aa4b2;
+  --faint: #66707e;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --warm: #fbbf24;
+  --on-accent: #062824;
+  --shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f7f8fa;
+  --bg-alt: #eef1f5;
+  --surface: #ffffff;
+  --surface-2: #f2f5f8;
+  --line: #dde2e9;
+  --text: #121821;
+  --muted: #4f5a68;
+  --faint: #7d8794;
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --warm: #d97706;
+  --on-accent: #ffffff;
+  --shadow: 0 20px 40px -26px rgba(15, 30, 50, 0.35);
+  color-scheme: light;
+}
+
+/* Jetons exposés à Tailwind : bg-bg, text-muted, border-line, font-head… */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-warm: var(--warm);
+  --color-on-accent: var(--on-accent);
+  --shadow-card: var(--shadow);
+  --font-head: var(--font-sora), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* ===== Base ===== */
+@layer base {
+  html {
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Lenis : règles recommandées par la bibliothèque */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ===== Motifs réutilisés ===== */
+@layer components {
+  .container-site {
+    width: min(1160px, 100% - 48px);
+    margin-inline: auto;
+  }
+  .kicker {
+    @apply mb-3.5 font-mono text-[0.8rem] font-medium uppercase tracking-[0.12em] text-accent;
+  }
+  .h2 {
+    @apply mb-4.5 font-head font-bold tracking-[-0.02em];
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.15;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-surface;
+  }
+  .grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.55;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center gap-2.5 rounded-xl border border-transparent px-5 py-3 text-[0.95rem] leading-none font-semibold transition duration-200;
+  }
+  .btn svg {
+    @apply size-[18px] fill-none stroke-current;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .btn-primary {
+    @apply bg-accent text-on-accent hover:-translate-y-0.5 hover:bg-accent-strong;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 12px 28px -12px var(--accent);
+  }
+  .btn-ghost {
+    @apply border-line bg-surface hover:-translate-y-0.5 hover:border-accent;
+  }
+  .btn-link {
+    @apply px-2 text-muted hover:text-accent;
+  }
+}
+
+/* ===== Feuille de route de l'accueil ===== */
+.step-dot {
+  @apply ml-auto size-3.5 rounded-full border-[1.5px] border-line transition-all duration-400;
+}
+[data-state="done"] .step-dot {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062824' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+    center/9px no-repeat;
+}
+[data-state="current"] .step-dot {
+  border-color: var(--warm);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--warm) 22%, transparent);
+}
+
+/* ===== Schémas SVG ===== */
+.diagram text {
+  text-anchor: middle;
+}
+.diagram .t-main {
+  font: 600 14px var(--font-sora), sans-serif;
+  fill: var(--text);
+}
+.diagram .t-sub {
+  font: 400 11px var(--font-plex-mono), monospace;
+  fill: var(--faint);
+}
+.diagram .node rect {
+  fill: var(--surface-2);
+  stroke: var(--line);
+  stroke-width: 1.2;
+}
+.diagram .node-core rect {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.6;
+}
+.diagram .node-out rect {
+  stroke: var(--warm);
+  stroke-dasharray: 4 4;
+}
+.diagram .flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 6;
+}
+.diagram .flow-alt {
+  stroke: var(--warm);
+}
+.diagram .arrowhead {
+  fill: var(--accent);
+}
+.diagram .hex {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.4;
+}
+.diagram .hex-outer {
+  stroke-dasharray: 6 6;
+}
+.diagram .hex-inner {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+.diagram .hex-label {
+  font: 600 16px var(--font-sora), sans-serif;
+  fill: var(--text);
+}
+.diagram .port circle {
+  fill: var(--bg);
+  stroke: var(--warm);
+  stroke-width: 2;
+}
+.diagram .port text {
+  font: 400 11.5px var(--font-plex-mono), monospace;
+  fill: var(--muted);
+}
+
+/* ===== Frise du parcours ===== */
+.tl-body::before {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: 28px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--faint);
+}
+.tl-current .tl-body::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+@media (max-width: 767px) {
+  .tl-body::before {
+    left: -31px;
+    top: -24px;
+  }
+}
+
+.dot-pulse {
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
