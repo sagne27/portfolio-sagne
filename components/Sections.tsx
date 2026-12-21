@@ -231,6 +231,7 @@ export function Projects() {
                 </span>
                 <span className="font-mono text-[0.8rem] text-faint">{p.meta}</span>
               </div>
+              <ProjectSchema id={p.name} nodes={p.schema} />
               <h3 className={`mb-2 font-head font-bold tracking-[-0.01em] ${p.featured ? "text-[2rem]" : "text-[1.5rem]"}`}>{p.name}</h3>
               <p className="mb-5 text-[0.97rem] text-muted">{p.text}</p>
               {"link" in p && p.link && (
@@ -250,6 +251,41 @@ export function Projects() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* Petit schéma de flux d'un projet : entrée → cœur → sortie */
+type SchemaNode = { t: string; s: string };
+function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
+  const mid = `arr-${id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  const boxes = [
+    { x: 0, w: 100 },
+    { x: 124, w: 112 },
+    { x: 260, w: 100 },
+  ];
+  return (
+    <div className="mb-5 rounded-xl border border-line bg-bg/40 px-3 py-3.5">
+      <svg viewBox="0 0 360 64" className="diagram mx-auto block w-full max-w-[400px]" role="img" aria-label={nodes.map((n) => n.t).join(" → ")}>
+        <defs>
+          <marker id={mid} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0 0 10 5 0 10z" className="arrowhead" />
+          </marker>
+        </defs>
+        <path className="flow" d="M101 32 L121 32" markerEnd={`url(#${mid})`} />
+        <path className="flow" d="M237 32 L257 32" markerEnd={`url(#${mid})`} />
+        {nodes.map((n, i) => (
+          <g key={n.t} className={i === 1 ? "node node-core" : "node"}>
+            <rect x={boxes[i].x + 0.8} y={6} width={boxes[i].w - 1.6} height={52} rx={11} />
+            <text className="t-main" x={boxes[i].x + boxes[i].w / 2} y={29}>
+              {n.t}
+            </text>
+            <text className="t-sub" x={boxes[i].x + boxes[i].w / 2} y={46}>
+              {n.s}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
   );
 }
 

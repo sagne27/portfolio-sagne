@@ -114,6 +114,7 @@ export const experiences = [
 export const projects = [
   {
     name: "GIMpay",
+    schema: [{ t: "Usager", s: "mobile · web" }, { t: "GIMpay", s: "35 plateformes" }, { t: "Banques", s: "règlement" }],
     tag: "Fintech",
     meta: "GIM-UEMOA",
     featured: true,
@@ -123,6 +124,7 @@ export const projects = [
   },
   {
     name: "SMS Banking",
+    schema: [{ t: "Client", s: "requête SMS" }, { t: "SMS Banking", s: "module" }, { t: "BDT Online", s: "réponse" }],
     tag: "Banque en ligne",
     meta: "BDT Online",
     text: "Module SMS Banking de la plateforme de banque en ligne BDT Online.",
@@ -130,6 +132,7 @@ export const projects = [
   },
   {
     name: "BDT Finance",
+    schema: [{ t: "Investisseur", s: "souscription" }, { t: "BDT Finance", s: "titres publics" }, { t: "Trésor", s: "émission" }],
     tag: "Banque",
     meta: "Trésor public",
     featured: true,
@@ -138,6 +141,7 @@ export const projects = [
   },
   {
     name: "SynotaV3",
+    schema: [{ t: "Entreprise", s: "dossier" }, { t: "Notation", s: "scoring" }, { t: "Décision", s: "prêt bancaire" }],
     tag: "Crédit",
     meta: "Scoring",
     text: "Système de notation des entreprises pour l'attribution de prêts bancaires.",
@@ -145,6 +149,7 @@ export const projects = [
   },
   {
     name: "Suite TimeFlow",
+    schema: [{ t: "Keycloak", s: "identité" }, { t: "TimeFlow", s: "activité" }, { t: "Licentia", s: "licences" }],
     tag: "Outils internes",
     meta: "IT Centrex",
     featured: true,
@@ -153,6 +158,7 @@ export const projects = [
   },
   {
     name: "Unic Digital Proxy",
+    schema: [{ t: "Canaux", s: "web · mobile" }, { t: "Proxy", s: "services" }, { t: "Banque", s: "cœur bancaire" }],
     tag: "Banque digitale",
     meta: "Services",
     text: "Services de banque numérique : abonnements, agences, autorisations de retrait et ayants droit.",
@@ -160,6 +166,7 @@ export const projects = [
   },
   {
     name: "Enotify",
+    schema: [{ t: "Métier", s: "événements" }, { t: "Enotify", s: "file d'envoi" }, { t: "Envoi", s: "SMS · e-mail" }],
     tag: "Communication",
     meta: "SMS · e-mail",
     text: "Plateforme de gestion et d'envoi de SMS et d'e-mails.",
@@ -167,6 +174,7 @@ export const projects = [
   },
   {
     name: "Gproj",
+    schema: [{ t: "Projets", s: "tâches" }, { t: "Gproj", s: "suivi" }, { t: "Évaluation", s: "indicateurs" }],
     tag: "Pilotage",
     meta: "Interne",
     text: "Gestion des projets et suivi d'évaluation.",
@@ -174,6 +182,7 @@ export const projects = [
   },
   {
     name: "PowerProject",
+    schema: [{ t: "Équipes", s: "saisie" }, { t: "PowerProject", s: "gestion" }, { t: "Exports", s: "Excel" }],
     tag: "Pilotage",
     meta: "Gestion",
     text: "Application de gestion, de suivi d'évaluation et de projet, avec exports Excel.",
