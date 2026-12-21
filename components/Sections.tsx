@@ -152,24 +152,12 @@ export function Skills({ c }: { c: Content }) {
           ))}
         </div>
 
-        <div data-reveal className="card mt-7 grid items-center gap-8 p-9 max-md:p-6 lg:grid-cols-2">
-          <div>
+        <div data-reveal className="card mt-7 p-9 max-md:p-6">
+          <div className="max-w-[760px]">
             <p className="kicker">{h.craftKicker}</p>
             <h3 className="mb-3 font-head text-[1.45rem] leading-tight font-semibold">{h.craftTitle}</h3>
             <p className="text-[1.04rem] text-muted">{h.craftText}</p>
           </div>
-          <svg viewBox="0 0 360 300" className="diagram w-full max-w-[380px] justify-self-center overflow-visible" aria-hidden>
-            <polygon className="hex hex-outer" points="180,14 330,98 330,202 180,286 30,202 30,98" />
-            <polygon className="hex hex-inner" points="180,84 250,122 250,178 180,216 110,178 110,122" />
-            <text className="hex-label" x="180" y="146">{h.hexLabel}</text>
-            <text className="t-sub" x="180" y="164">{h.hexSub}</text>
-            <g className="port"><circle cx="30" cy="98" r="5" /><text x="22" y="80" style={{ textAnchor: "start" }}>JSF</text></g>
-            <g className="port"><circle cx="180" cy="14" r="5" /><text x="194" y="10" style={{ textAnchor: "start" }}>API REST</text></g>
-            <g className="port"><circle cx="330" cy="98" r="5" /><text x="338" y="80" style={{ textAnchor: "end" }}>Keycloak</text></g>
-            <g className="port"><circle cx="330" cy="202" r="5" /><text x="338" y="228" style={{ textAnchor: "end" }}>{h.hexSms}</text></g>
-            <g className="port"><circle cx="180" cy="286" r="5" /><text x="194" y="297" style={{ textAnchor: "start" }}>PostgreSQL</text></g>
-            <g className="port"><circle cx="30" cy="202" r="5" /><text x="22" y="228" style={{ textAnchor: "start" }}>Oracle</text></g>
-          </svg>
         </div>
       </div>
     </section>

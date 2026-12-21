@@ -113,9 +113,6 @@ export const fr = {
     craftTitle: "Le métier au cœur, la technique autour.",
     craftText:
       "Sur GIMpay et les applications bancaires, les règles métier vivent dans un domaine en Java pur. Écrans, API, base de données et envois de SMS sont des adaptateurs interchangeables : on fait évoluer une brique sans fragiliser les autres.",
-    hexLabel: "Domaine",
-    hexSub: "règles métier",
-    hexSms: "SMS · e-mail",
     pmLoop: "suivi : délais · budget · risques",
     arch: {
       hexTitle: "Architecture hexagonale",

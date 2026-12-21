@@ -99,9 +99,6 @@ export const en: Content = {
     craftTitle: "Business at the core, technology around it.",
     craftText:
       "On GIMpay and the banking applications, business rules live in a pure Java domain. Screens, APIs, databases and SMS delivery are interchangeable adapters: one building block can evolve without weakening the others.",
-    hexLabel: "Domain",
-    hexSub: "business rules",
-    hexSms: "SMS · e-mail",
     pmLoop: "tracking: time · budget · risks",
     arch: {
       hexTitle: "Hexagonal architecture",
