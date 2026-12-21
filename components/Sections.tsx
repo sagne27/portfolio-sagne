@@ -1,6 +1,6 @@
 import CopyMail from "@/components/CopyMail";
 import Year from "@/components/Year";
-import { education, experiences, extras, person, projects, skills, stats, tools, values } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 function SectionHead({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
   return (
@@ -13,11 +13,11 @@ function SectionHead({ kicker, title, children }: { kicker: string; title: strin
 }
 
 /* ===== Chiffres ===== */
-export function Stats() {
+export function Stats({ c }: { c: Content }) {
   return (
-    <section aria-label="Quelques repères" className="border-y border-line bg-bg-alt">
+    <section aria-label={c.ui.statsLabel} className="border-y border-line bg-bg-alt">
       <div className="container-site grid grid-cols-2 lg:grid-cols-4">
-        {stats.map((s, i) => (
+        {c.stats.map((s, i) => (
           <div
             key={s.value + i}
             data-reveal
@@ -47,24 +47,18 @@ export function Stats() {
 }
 
 /* ===== Profil ===== */
-export function Profile() {
+export function Profile({ c }: { c: Content }) {
+  const d = c.profile.diagram;
   return (
     <section id="profil" className="py-28 max-md:py-20">
       <div className="container-site grid items-center gap-16 lg:grid-cols-2">
         <div data-reveal>
-          <p className="kicker">Profil</p>
-          <h2 className="h2">Le lien entre le client, l&apos;équipe et les délais.</h2>
-          <p className="text-[1.04rem] text-muted">
-            Chef de projet informatique chez IT Centrex depuis mars 2025, après près de trois ans comme développeur
-            Java / Spring Boot. Chef de projet sur la suite TimeFlow et sur des plateformes GIMpay, je conçois des
-            plateformes fintech, des applications bancaires et des outils d&apos;intégration en architecture hexagonale.
-          </p>
-          <p className="mt-3.5 text-[1.04rem] text-muted">
-            Avoir écrit le code m&apos;aide à le piloter : je sais estimer une tâche, repérer un risque technique tôt
-            et parler le même langage que les développeurs comme celui du client.
-          </p>
+          <p className="kicker">{c.profile.kicker}</p>
+          <h2 className="h2">{c.profile.title}</h2>
+          <p className="text-[1.04rem] text-muted">{c.profile.p1}</p>
+          <p className="mt-3.5 text-[1.04rem] text-muted">{c.profile.p2}</p>
           <ul className="mt-7.5 grid gap-3">
-            {values.map((v) => (
+            {c.values.map((v) => (
               <li key={v.title} className="rounded-r-xl border-l-2 border-accent bg-surface px-4.5 py-3.5 text-[0.95rem] text-muted">
                 <strong className="block font-head font-semibold text-text">{v.title}</strong>
                 {v.text}
@@ -73,7 +67,7 @@ export function Profile() {
           </ul>
         </div>
 
-        <div data-reveal className="card p-5 shadow-card" aria-label="Schéma : le chef de projet relie le client et l'équipe technique">
+        <div data-reveal className="card p-5 shadow-card" aria-label={c.profile.diagramLabel}>
           <svg viewBox="0 0 420 340" className="diagram w-full" aria-hidden>
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -83,11 +77,11 @@ export function Profile() {
             <path className="flow" d="M118 92 C 160 92, 160 150, 182 160" markerEnd="url(#arr)" />
             <path className="flow" d="M302 92 C 260 92, 260 150, 238 160" markerEnd="url(#arr)" />
             <path className="flow flow-alt" d="M210 214 L 210 262" markerEnd="url(#arr)" />
-            <g className="node"><rect x="20" y="66" width="104" height="52" rx="12" /><text className="t-main" x="72" y="90">Client</text><text className="t-sub" x="72" y="106">besoins</text></g>
-            <g className="node"><rect x="296" y="66" width="104" height="52" rx="12" /><text className="t-main" x="348" y="90">Équipe</text><text className="t-sub" x="348" y="106">technique</text></g>
-            <g className="node node-core"><rect x="140" y="158" width="140" height="56" rx="14" /><text className="t-main" x="210" y="183">Chef de projet</text><text className="t-sub" x="210" y="200">coordination</text></g>
-            <g className="node node-out"><rect x="120" y="266" width="180" height="48" rx="12" /><text className="t-main" x="210" y="288">Livraison</text><text className="t-sub" x="210" y="303">délais · budget · qualité</text></g>
-            <text className="t-sub" x="210" y="34" style={{ fontSize: 12 }}>spécifier · planifier · suivre</text>
+            <g className="node"><rect x="20" y="66" width="104" height="52" rx="12" /><text className="t-main" x="72" y="90">{d.client[0]}</text><text className="t-sub" x="72" y="106">{d.client[1]}</text></g>
+            <g className="node"><rect x="296" y="66" width="104" height="52" rx="12" /><text className="t-main" x="348" y="90">{d.team[0]}</text><text className="t-sub" x="348" y="106">{d.team[1]}</text></g>
+            <g className="node node-core"><rect x="140" y="158" width="140" height="56" rx="14" /><text className="t-main" x="210" y="183">{d.pm[0]}</text><text className="t-sub" x="210" y="200">{d.pm[1]}</text></g>
+            <g className="node node-out"><rect x="120" y="266" width="180" height="48" rx="12" /><text className="t-main" x="210" y="288">{d.out[0]}</text><text className="t-sub" x="210" y="303">{d.out[1]}</text></g>
+            <text className="t-sub" x="210" y="34" style={{ fontSize: 12 }}>{d.top}</text>
           </svg>
         </div>
       </div>
@@ -96,13 +90,14 @@ export function Profile() {
 }
 
 /* ===== Compétences ===== */
-export function Skills() {
-  const [lead, ...rest] = skills;
+export function Skills({ c }: { c: Content }) {
+  const [lead, ...rest] = c.skills;
+  const h = c.skillsHead;
   return (
     <section id="competences" className="bg-bg-alt py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Compétences" title="Piloter le projet, maîtriser la technique.">
-          Deux casquettes qui se renforcent : la gestion de projet au quotidien et une base technique solide en Java.
+        <SectionHead kicker={h.kicker} title={h.title}>
+          {h.lead}
         </SectionHead>
 
         <div className="grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
@@ -139,23 +134,19 @@ export function Skills() {
 
         <div data-reveal className="card mt-7 grid items-center gap-8 p-9 max-md:p-6 lg:grid-cols-2">
           <div>
-            <p className="kicker">Ma façon de construire</p>
-            <h3 className="mb-3 font-head text-[1.45rem] leading-tight font-semibold">Le métier au cœur, la technique autour.</h3>
-            <p className="text-[1.04rem] text-muted">
-              Sur GIMpay et les applications bancaires, les règles métier vivent dans un domaine en Java pur. Écrans, API,
-              base de données et envois de SMS sont des adaptateurs interchangeables : on fait évoluer une brique sans
-              fragiliser les autres.
-            </p>
+            <p className="kicker">{h.craftKicker}</p>
+            <h3 className="mb-3 font-head text-[1.45rem] leading-tight font-semibold">{h.craftTitle}</h3>
+            <p className="text-[1.04rem] text-muted">{h.craftText}</p>
           </div>
           <svg viewBox="0 0 360 300" className="diagram w-full max-w-[380px] justify-self-center overflow-visible" aria-hidden>
             <polygon className="hex hex-outer" points="180,14 330,98 330,202 180,286 30,202 30,98" />
             <polygon className="hex hex-inner" points="180,84 250,122 250,178 180,216 110,178 110,122" />
-            <text className="hex-label" x="180" y="146">Domaine</text>
-            <text className="t-sub" x="180" y="164">règles métier</text>
+            <text className="hex-label" x="180" y="146">{h.hexLabel}</text>
+            <text className="t-sub" x="180" y="164">{h.hexSub}</text>
             <g className="port"><circle cx="30" cy="98" r="5" /><text x="22" y="80" style={{ textAnchor: "start" }}>JSF</text></g>
             <g className="port"><circle cx="180" cy="14" r="5" /><text x="194" y="10" style={{ textAnchor: "start" }}>API REST</text></g>
             <g className="port"><circle cx="330" cy="98" r="5" /><text x="338" y="80" style={{ textAnchor: "end" }}>Keycloak</text></g>
-            <g className="port"><circle cx="330" cy="202" r="5" /><text x="338" y="228" style={{ textAnchor: "end" }}>SMS · e-mail</text></g>
+            <g className="port"><circle cx="330" cy="202" r="5" /><text x="338" y="228" style={{ textAnchor: "end" }}>{h.hexSms}</text></g>
             <g className="port"><circle cx="180" cy="286" r="5" /><text x="194" y="297" style={{ textAnchor: "start" }}>PostgreSQL</text></g>
             <g className="port"><circle cx="30" cy="202" r="5" /><text x="22" y="228" style={{ textAnchor: "start" }}>Oracle</text></g>
           </svg>
@@ -166,13 +157,13 @@ export function Skills() {
 }
 
 /* ===== Parcours ===== */
-export function Timeline() {
+export function Timeline({ c }: { c: Content }) {
   return (
     <section id="parcours" className="py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Parcours" title="De stagiaire à chef de projet, dans la même maison." />
+        <SectionHead kicker={c.timelineHead.kicker} title={c.timelineHead.title} />
         <ol className="relative grid gap-4.5 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-line md:before:left-[210px]">
-          {experiences.map((x) => (
+          {c.experiences.map((x) => (
             <li key={x.title} data-reveal className={`grid md:grid-cols-[210px_1fr] ${x.current ? "tl-current" : ""}`}>
               <div className="flex items-center gap-2 pb-2.5 pl-7.5 md:flex-col md:items-start md:pt-5.5 md:pr-7 md:pb-0 md:pl-0">
                 <span className="font-mono text-[0.8rem] text-muted">{x.period}</span>
@@ -206,16 +197,15 @@ export function Timeline() {
 }
 
 /* ===== Projets ===== */
-export function Projects() {
+export function Projects({ c }: { c: Content }) {
   return (
     <section id="projets" className="bg-bg-alt py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Projets" title="Des applications pour la finance, la banque et les équipes.">
-          Réalisés chez IT Centrex depuis 2022. Les projets sont présentés sans aucune donnée client ni détail
-          interne.
+        <SectionHead kicker={c.projectsHead.kicker} title={c.projectsHead.title}>
+          {c.projectsHead.lead}
         </SectionHead>
         <div className="grid grid-flow-dense gap-4.5 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
+          {c.projects.map((p) => (
             <article
               key={p.name}
               data-reveal
@@ -235,7 +225,7 @@ export function Projects() {
               <h3 className={`mb-2 font-head font-bold tracking-[-0.01em] ${p.featured ? "text-[2rem]" : "text-[1.5rem]"}`}>{p.name}</h3>
               <p className="mb-5 text-[0.97rem] text-muted">{p.text}</p>
               <p className="mb-5 text-[0.88rem] text-muted">
-                <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">Rôle</span> {p.role}
+                <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">{c.ui.role}</span> {p.role}
               </p>
               <ul className="mt-auto flex flex-wrap gap-1.5">
                 {p.stack.map((t) => (
@@ -344,15 +334,15 @@ function ToolSchema({ id, d }: { id: string; d: ToolSchemaData }) {
   );
 }
 
-export function Tools() {
+export function Tools({ c }: { c: Content }) {
   return (
     <section id="outils" className="py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Outils" title="Des outils créés pour les équipes et les plateformes.">
-          Des briques réutilisables que j&apos;ai conçues pour intégrer plus vite et fiabiliser les échanges de données.
+        <SectionHead kicker={c.toolsHead.kicker} title={c.toolsHead.title}>
+          {c.toolsHead.lead}
         </SectionHead>
         <div className="grid gap-6">
-          {tools.map((t) => (
+          {c.tools.map((t) => (
             <article
               key={t.name}
               data-reveal
@@ -368,7 +358,7 @@ export function Tools() {
                 <h3 className="mb-2 font-head text-[2rem] font-bold tracking-[-0.01em]">{t.name}</h3>
                 <p className="mb-4 text-[0.98rem] text-muted">{t.text}</p>
                 <p className="mb-5 text-[0.88rem] text-muted">
-                  <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">Rôle</span> {t.role}
+                  <span className="font-mono text-[0.74rem] tracking-[0.08em] text-accent uppercase">{c.ui.role}</span> {t.role}
                 </p>
                 <ul className="mb-6 grid gap-2">
                   {t.features.map((f) => (
@@ -397,13 +387,13 @@ export function Tools() {
 }
 
 /* ===== Formation ===== */
-export function Education() {
+export function Education({ c }: { c: Content }) {
   return (
     <section id="formation" className="py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Formation" title="Parcours académique." />
+        <SectionHead kicker={c.educationHead.kicker} title={c.educationHead.title} />
         <div className="grid gap-4.5 lg:grid-cols-3">
-          {education.map((e) => (
+          {c.education.map((e) => (
             <article key={e.title} data-reveal className="card p-6">
               <span className="font-mono text-[0.8rem] text-accent">{e.period}</span>
               <h3 className="mt-2.5 mb-1 font-head text-[1.15rem] font-semibold">{e.title}</h3>
@@ -412,8 +402,8 @@ export function Education() {
           ))}
         </div>
         <p data-reveal className="mt-7 text-[0.95rem] text-muted">
-          <span className="mr-1.5 font-mono text-[0.8rem] text-faint">Langues</span> {extras.languages} &nbsp;·&nbsp;{" "}
-          <span className="mr-1.5 font-mono text-[0.8rem] text-faint">Loisirs</span> {extras.hobbies}
+          <span className="mr-1.5 font-mono text-[0.8rem] text-faint">{c.ui.languages}</span> {c.extras.languages} &nbsp;·&nbsp;{" "}
+          <span className="mr-1.5 font-mono text-[0.8rem] text-faint">{c.ui.hobbies}</span> {c.extras.hobbies}
         </p>
       </div>
     </section>
@@ -421,14 +411,16 @@ export function Education() {
 }
 
 /* ===== Contact ===== */
-export function Contact() {
+export function Contact({ c }: { c: Content }) {
+  const person = c.person;
   return (
     <section id="contact" className="relative overflow-hidden border-t border-line py-28 max-md:py-20">
       <div aria-hidden className="grid-bg [mask-image:radial-gradient(ellipse_60%_70%_at_50%_50%,#000_0%,transparent_75%)]" />
       <div data-reveal className="container-site relative max-w-[860px] text-center">
-        <p className="kicker">Contact</p>
+        <p className="kicker">{c.contact.kicker}</p>
         <h2 className="mb-10 font-head font-bold tracking-[-0.025em] [font-size:clamp(2rem,4.6vw,3.4rem)] leading-[1.12]">
-          Un projet à cadrer, une équipe à coordonner ? <em className="text-accent not-italic">Parlons-en.</em>
+          {c.contact.titleA}
+          <em className="text-accent not-italic">{c.contact.titleEm}</em>
         </h2>
         <div className="flex flex-wrap justify-center gap-3">
           <a className="btn btn-primary px-6 py-4 text-base max-md:w-full max-md:justify-center" href={`mailto:${person.email}`}>
@@ -438,7 +430,7 @@ export function Contact() {
             </svg>
             {person.email}
           </a>
-          <CopyMail email={person.email} />
+          <CopyMail email={person.email} label={c.ui.copy} copied={c.ui.copied} />
           <a
             className="btn btn-ghost px-6 py-4 text-base max-md:w-full max-md:justify-center"
             href={person.linkedin}
@@ -458,7 +450,8 @@ export function Contact() {
 }
 
 /* ===== Pied de page ===== */
-export function Footer() {
+export function Footer({ c }: { c: Content }) {
+  const person = c.person;
   return (
     <footer className="border-t border-line py-7 text-[0.88rem] text-faint">
       <div className="container-site flex flex-wrap justify-between gap-4">
@@ -470,7 +463,7 @@ export function Footer() {
             LinkedIn
           </a>
           <a href="#top" className="hover:text-accent">
-            Haut de page ↑
+            {c.ui.top}
           </a>
         </div>
       </div>

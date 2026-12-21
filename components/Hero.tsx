@@ -1,7 +1,8 @@
 import Roadmap from "@/components/Roadmap";
-import { person } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
-export default function Hero() {
+export default function Hero({ c }: { c: Content }) {
+  const { person, hero } = c;
   return (
     <section id="top" className="relative overflow-hidden pt-18 pb-24 max-md:pt-10 max-md:pb-22">
       <div
@@ -16,7 +17,7 @@ export default function Hero() {
             className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[0.82rem] text-muted"
           >
             <span className="dot-pulse size-2 rounded-full bg-green-500" />
-            Disponible pour échanger
+            {hero.available}
           </p>
 
           <div data-hero="id">
@@ -31,28 +32,27 @@ export default function Hero() {
             data-hero="title"
             className="mb-6 font-head font-bold tracking-[-0.025em] [font-size:clamp(2.2rem,4.6vw,3.5rem)] leading-[1.08]"
           >
-            Du besoin client à la <em className="text-accent not-italic">mise en production</em>, sans perdre le
-            fil.
+            {hero.titleA}
+            <em className="text-accent not-italic">{hero.titleEm}</em>
+            {hero.titleB}
           </h1>
 
           <p data-hero="lead" className="max-w-[38em] text-[1.08rem] text-muted">
-            Plus de cinq ans chez IT Centrex : stagiaire, développeur Java / Spring Boot, puis chef de projet depuis
-            mars 2025. Je coordonne l&apos;équipe, je traduis les besoins en solutions techniques et je veille aux
-            délais et au budget, sur des plateformes fintech et des applications bancaires.
+            {hero.lead}
           </p>
 
           <div data-hero="cta" className="my-8.5 flex flex-wrap items-center gap-3">
             <a className="btn btn-primary" href="#projets">
-              Voir mes projets
+              {hero.ctaProjects}
             </a>
-            <a className="btn btn-ghost" href="/cv.pdf" download>
+            <a className="btn btn-ghost" href={hero.cvHref} download>
               <svg viewBox="0 0 24 24" aria-hidden>
                 <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
               </svg>
-              Télécharger mon CV
+              {hero.ctaCv}
             </a>
             <a className="btn btn-link" href="#contact">
-              Me contacter
+              {hero.ctaContact}
             </a>
           </div>
 
@@ -66,13 +66,13 @@ export default function Hero() {
         </div>
 
         <div data-hero="visual" aria-hidden className="hidden justify-items-center lg:grid">
-          <Roadmap />
+          <Roadmap steps={c.roadmapSteps} />
         </div>
       </div>
 
       <a
         href="#profil"
-        aria-label="Aller au profil"
+        aria-label={c.ui.toProfile}
         className="absolute bottom-6.5 left-1/2 h-[38px] w-6 -translate-x-1/2 rounded-[14px] border-[1.5px] border-line"
       >
         <span className="absolute top-2 left-1/2 h-[7px] w-[3px] -translate-x-1/2 animate-bounce rounded-sm bg-accent" />

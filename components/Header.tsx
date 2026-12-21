@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { nav, person } from "@/lib/content";
+import type { Content } from "@/lib/content";
 
 const iconProps = {
   viewBox: "0 0 24 24",
@@ -16,7 +16,14 @@ function toggleTheme() {
   localStorage.setItem("theme", next);
 }
 
-export default function Header() {
+type HeaderProps = {
+  nav: Content["nav"];
+  ui: Content["ui"];
+  initials: string;
+  shortName: string;
+};
+
+export default function Header({ nav, ui, initials, shortName }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
@@ -53,7 +60,7 @@ export default function Header() {
       window.removeEventListener("scroll", onScroll);
       spy.disconnect();
     };
-  }, []);
+  }, [nav]);
 
   return (
     <>
@@ -70,15 +77,15 @@ export default function Header() {
         }`}
       >
         <div className="container-site flex h-[68px] items-center gap-6">
-          <a href="#top" className="flex items-center gap-2.5 font-head font-semibold" aria-label="Retour en haut">
-            <span className="grid size-8 place-items-center rounded-[9px] bg-accent text-[0.78rem] font-bold tracking-wide text-on-accent">
-              {person.initials}
+          <a href="#top" className="flex items-center gap-2.5 font-head font-semibold" title={ui.home}>
+            <span aria-hidden className="grid size-8 place-items-center rounded-[9px] bg-accent text-[0.78rem] font-bold tracking-wide text-on-accent">
+              {initials}
             </span>
-            <span>{person.shortName}</span>
+            <span>{shortName}</span>
           </a>
 
           <nav
-            aria-label="Navigation principale"
+            aria-label={ui.navLabel}
             className={`max-md:fixed max-md:inset-x-0 max-md:top-[68px] max-md:-z-10 max-md:border-b max-md:border-line max-md:bg-bg max-md:transition-transform max-md:duration-300 md:ml-auto ${
               open ? "max-md:translate-y-0" : "max-md:-translate-y-[120%]"
             }`}
@@ -101,11 +108,21 @@ export default function Header() {
           </nav>
 
           <div className="flex gap-1.5 max-md:ml-auto">
+            <a
+              href={ui.switchHref}
+              hrefLang={ui.switchLabel.toLowerCase()}
+              lang={ui.switchLabel.toLowerCase()}
+              aria-label={ui.switchAria}
+              title={ui.switchAria}
+              className="grid h-[38px] min-w-[38px] place-items-center rounded-[10px] border border-line px-2 font-mono text-[0.8rem] font-medium text-muted transition-colors hover:border-faint hover:text-text"
+            >
+              {ui.switchLabel}
+            </a>
             <button
               type="button"
               onClick={toggleTheme}
-              title="Thème clair ou sombre (T)"
-              aria-label="Passer en thème clair ou sombre"
+              title={ui.themeTitle}
+              aria-label={ui.theme}
               className="grid size-[38px] cursor-pointer place-items-center rounded-[10px] border border-line text-muted transition-colors hover:border-faint hover:text-text"
             >
               <svg {...iconProps} className={`${iconProps.className} [[data-theme=light]_&]:hidden`}>
@@ -121,7 +138,7 @@ export default function Header() {
               onClick={() => setOpen((o) => !o)}
               aria-expanded={open}
               aria-controls="nav-list"
-              aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+              aria-label={open ? ui.menuClose : ui.menuOpen}
               className="grid size-[38px] cursor-pointer place-items-center rounded-[10px] border border-line text-muted transition-colors hover:border-faint hover:text-text md:hidden"
             >
               <svg {...iconProps}>

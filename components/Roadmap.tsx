@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { roadmapSteps } from "@/lib/content";
 import { useReducedMotion } from "@/lib/hooks";
 
 /** Carte « feuille de route » : les étapes d'un projet avancent en boucle. */
-export default function Roadmap() {
+export default function Roadmap({ steps: roadmapSteps }: { steps: string[] }) {
   const reduce = useReducedMotion();
   const [tick, setTick] = useState(0);
   const bar = useRef<HTMLSpanElement>(null);
