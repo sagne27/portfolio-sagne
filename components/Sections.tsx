@@ -210,8 +210,8 @@ export function Projects() {
   return (
     <section id="projets" className="bg-bg-alt py-28 max-md:py-20">
       <div className="container-site">
-        <SectionHead kicker="Projets" title="Des applications qui font tourner la finance et la banque.">
-          Réalisés en binôme chez IT Centrex depuis 2022. Les projets sont présentés sans aucune donnée client ni détail
+        <SectionHead kicker="Projets" title="Des applications pour la finance, la banque et les équipes.">
+          Réalisés chez IT Centrex depuis 2022. Les projets sont présentés sans aucune donnée client ni détail
           interne.
         </SectionHead>
         <div className="grid gap-4.5 md:grid-cols-2 lg:grid-cols-3">
@@ -293,6 +293,17 @@ export function CaseStudy() {
           </ol>
 
           <div className="grid content-start gap-8">
+            <div data-reveal>
+              <p className="kicker">Services que j&apos;ai développés</p>
+              <ul className="grid gap-2.5">
+                {caseStudy.services.map((sv) => (
+                  <li key={sv.name} className="rounded-xl border border-line bg-surface px-4 py-3">
+                    <span className="block font-head text-[0.98rem] font-semibold">{sv.name}</span>
+                    <span className="text-[0.88rem] text-muted">{sv.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <div data-reveal>
               <p className="kicker">Domaines couverts</p>
               <ul className="flex flex-wrap gap-2">

@@ -38,7 +38,7 @@ export const roadmapSteps = [
 export type Stat = { value: string; count?: number; label: string[] };
 export const stats: Stat[] = [
   { value: "5", count: 5, label: ["ans chez IT Centrex", "(stage compris)"] },
-  { value: "5", count: 5, label: ["projets livrés"] },
+  { value: "14", count: 14, label: ["projets et services", "développés"] },
   { value: "2025", label: ["chef de projet", "informatique"] },
   { value: "Fintech", label: ["écosystème", "GIM-UEMOA"] },
 ];
@@ -117,7 +117,7 @@ export const projects = [
     tag: "Fintech",
     meta: "GIM-UEMOA",
     featured: true,
-    text: "Programme fintech de l'écosystème GIM-UEMOA : 35 plateformes en architecture hexagonale avec Spring Boot. J'en ai mené la revue de fin de programme.",
+    text: "Programme fintech de l'écosystème GIM-UEMOA : 35 plateformes en architecture hexagonale avec Spring Boot. J'ai développé plusieurs de ses services et mené la revue de fin de programme.",
     stack: ["Java", "Spring Boot", "Architecture hexagonale", "Keycloak"],
     link: { href: "#gimpay", label: "Voir l'étude de cas" },
   },
@@ -129,11 +129,25 @@ export const projects = [
     stack: ["Spring Boot", "SMS Banking"],
   },
   {
+    name: "Suite TimeFlow",
+    tag: "Outils internes",
+    meta: "IT Centrex",
+    text: "TimeFlow (suivi d'activité, validations, congés, planning Gantt), Licentia (clients et licences signées) et un Keycloak commun comme fournisseur d'identité.",
+    stack: ["Spring Boot 3", "JSF / PrimeFaces", "Keycloak", "Docker"],
+  },
+  {
     name: "SynotaV3",
     tag: "Crédit",
     meta: "Scoring",
-    text: "Application de notation pour l'attribution de prêts bancaires.",
-    stack: ["Java", "Spring Boot"],
+    text: "Système de notation des entreprises pour l'attribution de prêts bancaires.",
+    stack: ["Spring Boot", "JSF / PrimeFaces", "JasperReports"],
+  },
+  {
+    name: "Unic Digital Proxy",
+    tag: "Banque digitale",
+    meta: "Services",
+    text: "Services de banque numérique : abonnements, agences, autorisations de retrait et ayants droit.",
+    stack: ["Java", "Spring Boot", "Architecture hexagonale"],
   },
   {
     name: "Enotify",
@@ -146,8 +160,15 @@ export const projects = [
     name: "Gproj",
     tag: "Pilotage",
     meta: "Interne",
-    text: "Application de gestion de projet.",
-    stack: ["Gestion de projet"],
+    text: "Gestion des projets et suivi d'évaluation.",
+    stack: ["Spring Boot", "JSF / PrimeFaces", "Spring Security"],
+  },
+  {
+    name: "PowerProject",
+    tag: "Pilotage",
+    meta: "Gestion",
+    text: "Application de gestion, de suivi d'évaluation et de projet, avec exports Excel.",
+    stack: ["Spring Boot", "JSF / PrimeFaces", "Apache POI"],
   },
 ];
 
@@ -194,6 +215,14 @@ export const caseStudy = {
       title: "Plan de remédiation",
       text: "Synthèse transverse pour la direction du programme : thèmes communs, priorités et plan d'action pour les équipes projet.",
     },
+  ],
+  services: [
+    { name: "GIMregistrar", text: "Référentiel des contributeurs : services, devises, tarifs et frais par pays." },
+    { name: "GIMpay Java SDK", text: "SDK Java 17 pour intégrer les services de paiement GIMpay." },
+    { name: "GIMarchivage", text: "Archivage de fichiers et de répertoires." },
+    { name: "Back-office unifié", text: "Back-office commun aux plateformes GIMpay." },
+    { name: "DSC Registre émetteurs", text: "Registre des émetteurs du service de découverte." },
+    { name: "Token Vault", text: "Coffre de jetons d'identité et gestion de leur expiration." },
   ],
   domains: [
     "Paiement et portefeuilles",
