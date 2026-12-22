@@ -267,3 +267,89 @@ html.lenis body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   Version 2 : mise en page éditoriale (tout est limité à .v2)
+   ===================================================================== */
+.v2 {
+  --v-bg: #111315;
+  --v-surface: #17191c;
+  --v-surface-2: #1d2024;
+  --v-rule: #24272c;
+  --v-text: #eceef0;
+  --v-muted: #9ba1aa;
+  --v-faint: #8a9099;
+  --v-accent: #2dd4bf;
+  --v-accent-soft: rgba(45, 212, 191, 0.12);
+  --v-on-accent: #062824;
+  background: var(--v-bg);
+  color: var(--v-text);
+  font-family: var(--font-v2-sans), system-ui, sans-serif;
+  min-height: 100dvh;
+}
+[data-theme="light"] .v2 {
+  --v-bg: #f6f5f2;
+  --v-surface: #ffffff;
+  --v-surface-2: #eceae5;
+  --v-rule: #dedbd4;
+  --v-text: #15171a;
+  --v-muted: #4d535c;
+  --v-faint: #5c626b;
+  --v-accent: #0f766e;
+  --v-accent-soft: rgba(15, 118, 110, 0.1);
+  --v-on-accent: #ffffff;
+}
+.v2 ::selection { background: var(--v-accent); color: var(--v-on-accent); }
+.v2-wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.v2-head { font-family: var(--font-v2-head), system-ui, sans-serif; letter-spacing: -0.02em; }
+.v2-mono { font-family: var(--font-v2-mono), ui-monospace, monospace; }
+.v2-label { font-family: var(--font-v2-mono), ui-monospace, monospace; font-size: 0.74rem; color: var(--v-faint); letter-spacing: 0.02em; }
+.v2-section { border-top: 1px solid var(--v-rule); padding-block: 7rem; scroll-margin-top: 4rem; }
+@media (max-width: 767px) { .v2-section { padding-block: 4.5rem; } }
+.v2-grid { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .v2-grid { grid-template-columns: 220px 1fr; gap: 3rem; } }
+.v2-h2 { font-family: var(--font-v2-head), system-ui, sans-serif; font-weight: 600; letter-spacing: -0.025em; line-height: 1.08; font-size: clamp(2rem, 4.4vw, 3.4rem); }
+.v2-muted { color: var(--v-muted); }
+.v2-faint { color: var(--v-faint); }
+.v2-accent { color: var(--v-accent); }
+.v2-rule { border-color: var(--v-rule); }
+.v2-tag { font-family: var(--font-v2-mono), ui-monospace, monospace; font-size: 0.74rem; padding: 0.3rem 0.55rem; border-radius: 6px; background: var(--v-surface-2); color: var(--v-text); border: 1px solid var(--v-rule); }
+.v2-btn { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 8px; padding: 0.8rem 1.15rem; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--v-rule); transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s; }
+.v2-btn:hover { border-color: var(--v-faint); }
+.v2-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-btn-primary { background: var(--v-accent); color: var(--v-on-accent); border-color: var(--v-accent); }
+.v2-btn-primary:hover { transform: translateY(-1px); border-color: var(--v-accent); }
+.v2-link { color: var(--v-accent); font-weight: 600; }
+.v2-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.v2-panel { background: var(--v-surface); border: 1px solid var(--v-rule); border-radius: 14px; }
+.v2-blueprint {
+  background-color: var(--v-surface);
+  background-image: linear-gradient(var(--v-rule) 1px, transparent 1px), linear-gradient(90deg, var(--v-rule) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border: 1px solid var(--v-rule);
+  border-radius: 14px;
+}
+
+/* Schémas de la version 2 */
+.v2 .vd { font-family: var(--font-v2-sans), system-ui, sans-serif; }
+.v2 .vd .box { fill: var(--v-surface); stroke: var(--v-rule); stroke-width: 1.2; transition: stroke 0.3s, fill 0.3s; }
+.v2 .vd .box-accent { stroke: var(--v-accent); fill: var(--v-accent-soft); }
+.v2 .vd .on .box { stroke: var(--v-accent); fill: var(--v-accent-soft); }
+.v2 .vd .t1 { fill: var(--v-text); font-size: 13px; font-weight: 600; text-anchor: middle; }
+.v2 .vd .t2 { fill: var(--v-faint); font-family: var(--font-v2-mono), monospace; font-size: 10px; text-anchor: middle; }
+.v2 .vd .tl { fill: var(--v-faint); font-family: var(--font-v2-mono), monospace; font-size: 10px; }
+.v2 .vd .ln { fill: none; stroke: var(--v-faint); stroke-width: 1.2; opacity: 0.7; }
+.v2 .vd .ln-a { fill: none; stroke: var(--v-accent); stroke-width: 1.4; stroke-dasharray: 5 5; }
+.v2 .vd .dash { stroke-dasharray: 4 5; }
+.v2 .vd .fill-a { fill: var(--v-accent); }
+.v2 .vd .fill-s { fill: var(--v-surface-2); }
+.v2 .vd .fill-f { fill: var(--v-faint); opacity: 0.5; }
+.v2 .vd .hex-o { fill: none; stroke: var(--v-faint); stroke-dasharray: 3 5; opacity: 0.8; }
+.v2 .vd .hex-i { fill: var(--v-accent-soft); stroke: var(--v-accent); stroke-width: 1.5; transition: fill 0.3s; }
+.v2 .vd .on .hex-i { fill: color-mix(in srgb, var(--v-accent) 28%, transparent); }
+.v2 .vd .grp-delivery text { transition: fill 0.3s; }
+.v2 .vd .grp-delivery.on text { fill: var(--v-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .v2 .vd .ln-a { animation: v2-dash 1.6s linear infinite; }
+}
+@keyframes v2-dash { to { stroke-dashoffset: -20; } }

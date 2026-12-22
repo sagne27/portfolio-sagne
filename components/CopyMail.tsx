@@ -2,7 +2,17 @@
 
 import { useState } from "react";
 
-export default function CopyMail({ email, label, copied }: { email: string; label: string; copied: string }) {
+export default function CopyMail({
+  email,
+  label,
+  copied,
+  className = "btn btn-link",
+}: {
+  email: string;
+  label: string;
+  copied: string;
+  className?: string;
+}) {
   const [message, setMessage] = useState("");
 
   const copy = async () => {
@@ -17,7 +27,7 @@ export default function CopyMail({ email, label, copied }: { email: string; labe
 
   return (
     <>
-      <button type="button" onClick={copy} className="btn btn-link">
+      <button type="button" onClick={copy} className={className}>
         {label}
       </button>
       <div
