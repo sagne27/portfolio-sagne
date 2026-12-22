@@ -382,3 +382,22 @@ html.lenis body {
 }
 .v3-card:hover { border-color: color-mix(in srgb, var(--v-accent) 55%, var(--v-rule)); }
 .v3-glow { background: radial-gradient(120% 120% at 100% 0%, var(--v-accent-soft), transparent 55%), var(--v-surface); }
+
+/* Accueil v2 / v3 : effet au déplacement de la souris */
+.v2-pointer-grid {
+  background-image: linear-gradient(var(--v-rule) 1px, transparent 1px), linear-gradient(90deg, var(--v-rule) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+  mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.v2-pointer-reticle { opacity: 0; transition: opacity 0.3s; color: var(--v-accent); }
+.v2-pointer[data-active="true"] .v2-pointer-grid { opacity: 0.9; }
+.v2-pointer[data-active="true"] .v2-pointer-reticle { opacity: 1; }
+.v2-pointer-reticle svg { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.v2-pointer-reticle span { color: var(--v-faint); }
+.v2 .vd .near .box { stroke: var(--v-accent); fill: var(--v-accent-soft); }
+.v2 .vd .near .fill-f { fill: var(--v-accent); opacity: 1; }
+.v2 .vd .near .tl { fill: var(--v-accent); }
+.v2 .vd [data-node] .box, .v2 .vd [data-node] .fill-f, .v2 .vd [data-node] .tl { transition: fill 0.3s, stroke 0.3s, opacity 0.3s; }

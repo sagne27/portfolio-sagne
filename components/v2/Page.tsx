@@ -5,6 +5,7 @@ import Year from "@/components/Year";
 import Chrome from "@/components/v2/Chrome";
 import Expertise from "@/components/v2/Expertise";
 import { BdtIllus, GimpayIllus, TimeflowIllus } from "@/components/v2/Illustrations";
+import HeroPointer from "@/components/v2/HeroPointer";
 import Motion from "@/components/v2/Motion";
 import type { Content } from "@/lib/content";
 import type { V2 } from "@/lib/v2";
@@ -73,7 +74,7 @@ function HeroCircuit({ nodes }: { nodes: string[] }) {
         <rect key={`${x}-${y}`} className="box" x={x - 4} y={y - 4} width="8" height="8" />
       ))}
       {pts.map(([x, y], k) => (
-        <g key={nodes[k]} className={k === 2 ? "on" : ""}>
+        <g key={nodes[k]} data-node className={k === 2 ? "on" : ""}>
           <rect className="box" x={x - 22} y={y - 11} width="44" height="22" rx="6" />
           <rect className={k === 2 ? "fill-a" : "fill-f"} x={x - 12} y={y - 2} width="24" height="4" rx="2" />
           <text className="tl" x={x + 30} y={y + 4}>{nodes[k]}</text>
@@ -107,6 +108,7 @@ export default function V2Page({ c, t, variant = "v2" }: { c: Content; t: V2; va
       <main id="contenu">
         {/* ===== Accueil ===== */}
         <section id="top" className="relative isolate flex min-h-[88svh] items-center overflow-hidden pt-28 pb-20">
+          <HeroPointer />
           {!v3 && <HeroCircuit nodes={t.hero.nodes} />}
           <div className={`v2-wrap relative ${v3 ? "grid items-center gap-14 lg:grid-cols-[1.35fr_1fr]" : ""}`}>
             <div>
