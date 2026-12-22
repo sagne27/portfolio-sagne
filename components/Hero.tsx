@@ -1,10 +1,12 @@
 import Roadmap from "@/components/Roadmap";
+import HeroPointer from "@/components/v2/HeroPointer";
 import type { Content } from "@/lib/content";
 
 export default function Hero({ c }: { c: Content }) {
   const { person, hero } = c;
   return (
-    <section id="top" className="relative overflow-hidden pt-18 pb-24 max-md:pt-10 max-md:pb-22">
+    <section id="top" className="relative isolate overflow-hidden pt-18 pb-24 max-md:pt-10 max-md:pb-22">
+      <HeroPointer />
       <div
         data-hero="grid"
         aria-hidden
