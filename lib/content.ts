@@ -14,6 +14,7 @@ export const fr = {
   locale: "fr" as Locale,
   path: "/",
   ogLocale: "fr_FR",
+  ogImage: "/og-image.png",
   person: {
     fullName: "N'Dri Anicet Dylan SAGNE",
     shortName: "Dylan SAGNE",

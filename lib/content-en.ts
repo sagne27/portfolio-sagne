@@ -5,6 +5,7 @@ export const en: Content = {
   locale: "en" as Locale,
   path: "/en",
   ogLocale: "en_US",
+  ogImage: "/og-image-en.png",
   person: {
     ...fr.person,
     role: "IT Project Manager",
@@ -47,9 +48,9 @@ export const en: Content = {
     titleB: ", without losing the thread.",
     lead: "Over five years at IT Centrex: intern, Java / Spring Boot developer, then project manager since March 2025. I coordinate the team, turn requirements into technical solutions and keep deadlines and budgets on track, on fintech platforms and banking applications.",
     ctaProjects: "See my projects",
-    ctaCv: "Download my CV (French)",
+    ctaCv: "Download my CV",
     ctaContact: "Contact me",
-    cvHref: "/cv.pdf",
+    cvHref: "/cv-en.pdf",
   },
 
   nav: [

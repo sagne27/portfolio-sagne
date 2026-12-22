@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Inter, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import SmoothScroll from "@/components/SmoothScroll";
 import { SITE_URL, type Content } from "@/lib/content";
 import "@/app/globals.css";
@@ -33,13 +34,13 @@ export function buildMetadata(c: Content): Metadata {
       description: c.person.shareDescription,
       firstName: c.person.givenName,
       lastName: c.person.familyName,
-      images: [{ url: "/og-image.png", type: "image/png", width: 1200, height: 630, alt: c.person.ogAlt }],
+      images: [{ url: c.ogImage, type: "image/png", width: 1200, height: 630, alt: c.person.ogAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: c.person.shareDescription,
-      images: [{ url: "/og-image.png", alt: c.person.ogAlt }],
+      images: [{ url: c.ogImage, alt: c.person.ogAlt }],
     },
   };
 }
@@ -60,7 +61,7 @@ function jsonLd(c: Content) {
       jobTitle: c.person.role,
       description: c.person.ldDescription,
       url,
-      image: `${SITE_URL}/og-image.png`,
+      image: `${SITE_URL}${c.ogImage}`,
       email: `mailto:${c.person.email}`,
       worksFor: { "@type": "Organization", name: "IT Centrex" },
       address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
@@ -88,6 +89,7 @@ export default function Shell({ c, children }: { c: Content; children: React.Rea
         />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
