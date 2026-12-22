@@ -353,3 +353,32 @@ html.lenis body {
   .v2 .vd .ln-a { animation: v2-dash 1.6s linear infinite; }
 }
 @keyframes v2-dash { to { stroke-dashoffset: -20; } }
+
+/* Les schémas de la v1 réutilisés dans les v2 / v3 prennent la palette et les polices de ces versions */
+.v2 {
+  --bg: var(--v-bg);
+  --bg-alt: var(--v-bg);
+  --surface: var(--v-surface);
+  --surface-2: var(--v-surface-2);
+  --line: var(--v-rule);
+  --text: var(--v-text);
+  --muted: var(--v-muted);
+  --faint: var(--v-faint);
+  --accent: var(--v-accent);
+  --accent-soft: var(--v-accent-soft);
+  --on-accent: var(--v-on-accent);
+}
+.v2 .diagram .t-main,
+.v2 .diagram .hex-label { font-family: var(--font-v2-head), sans-serif; }
+.v2 .diagram .t-sub,
+.v2 .diagram .port text { font-family: var(--font-v2-mono), monospace; }
+
+/* v3 : cartes de la v1 dans la mise en page de la v2 */
+.v3-card {
+  background: var(--v-surface);
+  border: 1px solid var(--v-rule);
+  border-radius: 18px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.v3-card:hover { border-color: color-mix(in srgb, var(--v-accent) 55%, var(--v-rule)); }
+.v3-glow { background: radial-gradient(120% 120% at 100% 0%, var(--v-accent-soft), transparent 55%), var(--v-surface); }

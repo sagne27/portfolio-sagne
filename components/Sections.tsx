@@ -68,24 +68,31 @@ export function Profile({ c }: { c: Content }) {
         </div>
 
         <div data-reveal className="card p-5 shadow-card" aria-label={c.profile.diagramLabel}>
-          <svg viewBox="0 0 420 340" className="diagram w-full" aria-hidden>
-            <defs>
-              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0 0 10 5 0 10z" className="arrowhead" />
-              </marker>
-            </defs>
-            <path className="flow" d="M118 92 C 160 92, 160 150, 182 160" markerEnd="url(#arr)" />
-            <path className="flow" d="M302 92 C 260 92, 260 150, 238 160" markerEnd="url(#arr)" />
-            <path className="flow flow-alt" d="M210 214 L 210 262" markerEnd="url(#arr)" />
-            <g className="node"><rect x="20" y="66" width="104" height="52" rx="12" /><text className="t-main" x="72" y="90">{d.client[0]}</text><text className="t-sub" x="72" y="106">{d.client[1]}</text></g>
-            <g className="node"><rect x="296" y="66" width="104" height="52" rx="12" /><text className="t-main" x="348" y="90">{d.team[0]}</text><text className="t-sub" x="348" y="106">{d.team[1]}</text></g>
-            <g className="node node-core"><rect x="140" y="158" width="140" height="56" rx="14" /><text className="t-main" x="210" y="183">{d.pm[0]}</text><text className="t-sub" x="210" y="200">{d.pm[1]}</text></g>
-            <g className="node node-out"><rect x="120" y="266" width="180" height="48" rx="12" /><text className="t-main" x="210" y="288">{d.out[0]}</text><text className="t-sub" x="210" y="303">{d.out[1]}</text></g>
-            <text className="t-sub" x="210" y="34" style={{ fontSize: 12 }}>{d.top}</text>
-          </svg>
+          <ProfileDiagram d={d} />
         </div>
       </div>
     </section>
+  );
+}
+
+/* Schéma du profil : le chef de projet relie le client et l'équipe */
+export function ProfileDiagram({ d }: { d: Content["profile"]["diagram"] }) {
+  return (
+    <svg viewBox="0 0 420 340" className="diagram w-full" aria-hidden>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 10 5 0 10z" className="arrowhead" />
+        </marker>
+      </defs>
+      <path className="flow" d="M118 92 C 160 92, 160 150, 182 160" markerEnd="url(#arr)" />
+      <path className="flow" d="M302 92 C 260 92, 260 150, 238 160" markerEnd="url(#arr)" />
+      <path className="flow flow-alt" d="M210 214 L 210 262" markerEnd="url(#arr)" />
+      <g className="node"><rect x="20" y="66" width="104" height="52" rx="12" /><text className="t-main" x="72" y="90">{d.client[0]}</text><text className="t-sub" x="72" y="106">{d.client[1]}</text></g>
+      <g className="node"><rect x="296" y="66" width="104" height="52" rx="12" /><text className="t-main" x="348" y="90">{d.team[0]}</text><text className="t-sub" x="348" y="106">{d.team[1]}</text></g>
+      <g className="node node-core"><rect x="140" y="158" width="140" height="56" rx="14" /><text className="t-main" x="210" y="183">{d.pm[0]}</text><text className="t-sub" x="210" y="200">{d.pm[1]}</text></g>
+      <g className="node node-out"><rect x="120" y="266" width="180" height="48" rx="12" /><text className="t-main" x="210" y="288">{d.out[0]}</text><text className="t-sub" x="210" y="303">{d.out[1]}</text></g>
+      <text className="t-sub" x="210" y="34" style={{ fontSize: 12 }}>{d.top}</text>
+    </svg>
   );
 }
 
@@ -214,7 +221,7 @@ function HexDiagram({ a }: { a: Arch }) {
 }
 
 /* MVC : utilisateur → vue → contrôleur → modèle → vue */
-function MvcDiagram({ a }: { a: Arch }) {
+export function MvcDiagram({ a }: { a: Arch }) {
   const v = a.mvc;
   const m = "url(#arr-mvc)";
   return (
@@ -241,7 +248,7 @@ function MvcDiagram({ a }: { a: Arch }) {
 }
 
 /* Cycle d'un projet : étapes verticales et boucle de suivi */
-function PmFlow({ steps, loop }: { steps: { t: string; s: string }[]; loop: string }) {
+export function PmFlow({ steps, loop }: { steps: { t: string; s: string }[]; loop: string }) {
   const mid = "arr-pm-flow";
   const h = 50;
   const gap = 22;
@@ -373,7 +380,7 @@ export function Projects({ c }: { c: Content }) {
 
 /* Petit schéma de flux d'un projet : entrée → cœur → sortie */
 type SchemaNode = { t: string; s: string };
-function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
+export function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
   const mid = `arr-${id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const boxes = [
     { x: 0, w: 100 },
@@ -410,7 +417,7 @@ function ProjectSchema({ id, nodes }: { id: string; nodes: SchemaNode[] }) {
 type Step = { t: string; s: string };
 type ToolSchemaData = { top: Step; core: string; steps: Step[]; bottom: Step; back: string };
 
-function ToolSchema({ id, d }: { id: string; d: ToolSchemaData }) {
+export function ToolSchema({ id, d }: { id: string; d: ToolSchemaData }) {
   const mid = `arr-tool-${id.toLowerCase()}`;
   const marker = `url(#${mid})`;
   return (

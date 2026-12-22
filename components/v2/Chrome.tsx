@@ -47,7 +47,7 @@ export default function Chrome({ c, t }: { c: Content; t: V2 }) {
     if (open) sheet.current?.querySelector("a")?.focus();
   }, [open]);
 
-  const nav = c.nav.filter((n) => n.href !== "#outils");
+  const nav = c.nav;
 
   return (
     <>
@@ -63,8 +63,8 @@ export default function Chrome({ c, t }: { c: Content; t: V2 }) {
             </span>
             {c.person.shortName}
           </a>
-          <nav aria-label={c.ui.navLabel} className="ml-auto max-md:hidden">
-            <ul className="flex gap-6 text-[0.9rem]">
+          <nav aria-label={c.ui.navLabel} className="ml-auto max-lg:hidden">
+            <ul className="flex gap-5 text-[0.9rem]">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="v2-muted transition-colors hover:text-[var(--v-text)]">
@@ -74,7 +74,7 @@ export default function Chrome({ c, t }: { c: Content; t: V2 }) {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-1 max-md:ml-auto">
+          <div className="flex items-center gap-1 max-lg:ml-auto">
             <a
               href={t.switchHref}
               hrefLang={c.ui.switchLabel.toLowerCase()}
@@ -137,7 +137,7 @@ export default function Chrome({ c, t }: { c: Content; t: V2 }) {
         onClick={() => setOpen(true)}
         aria-expanded={open}
         aria-controls="v2-sheet"
-        className="v2-panel fixed right-4 bottom-4 z-50 flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-[0.9rem] font-semibold shadow-lg md:hidden"
+        className="v2-panel fixed right-4 bottom-4 z-50 flex cursor-pointer items-center gap-2 rounded-full px-4 py-2.5 text-[0.9rem] font-semibold shadow-lg lg:hidden"
       >
         <svg viewBox="0 0 24 24" aria-hidden className={icon}>
           <path d="M5 8h14M5 12h14M5 16h9" />
@@ -152,7 +152,7 @@ export default function Chrome({ c, t }: { c: Content; t: V2 }) {
         aria-modal="true"
         aria-label={t.ui.menu}
         hidden={!open}
-        className="fixed inset-0 z-[60] md:hidden"
+        className="fixed inset-0 z-[60] lg:hidden"
       >
         <button type="button" aria-label={t.ui.close} onClick={() => setOpen(false)} className="absolute inset-0 bg-black/50" />
         <div className="v2-panel absolute inset-x-3 bottom-3 p-5">

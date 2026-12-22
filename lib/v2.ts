@@ -28,6 +28,8 @@ const fr = {
     networks: "Réseaux",
     write: "Écrire un e-mail",
     progress: "Progression de la lecture",
+    stack: "Technologies",
+    features: "Fonctionnalités",
   },
   hero: {
     lead: "Plus de cinq ans chez IT Centrex : stagiaire, développeur Java / Spring Boot, puis chef de projet depuis mars 2025. Je pars du besoin du client, je traduis les règles métier en solutions techniques et je pilote l'équipe jusqu'à la mise en production.",
@@ -79,6 +81,8 @@ const fr = {
     outbound: "sorties",
     core: ["Domaine", "règles métier"],
     ports: "ports : cas d'usage et dépôts",
+    cycleTitle: "Cycle d'un projet",
+    moreTitle: "Au-delà de l'hexagone",
     delivery: "livraison : GitHub Actions · recette · mise en production",
     nodes: {
       web: ["Écrans", "JSF · PrimeFaces"],
@@ -132,16 +136,6 @@ const fr = {
       },
     ] as Featured[],
     othersTitle: "Autres réalisations",
-    others: [
-      { name: "SMS Banking", d: "Module SMS de la banque en ligne BDT Online", role: "Conception et réalisation" },
-      { name: "ApiExecutor", d: "Moteur générique d'appel d'API (OAuth2, clé d'API)", role: "Conception et développement" },
-      { name: "DataSync", d: "Réplication de données entre bases hétérogènes", role: "Conception et développement" },
-      { name: "Unic Digital Proxy", d: "Services de banque numérique", role: "Développement" },
-      { name: "SynotaV3", d: "Notation des entreprises pour les prêts bancaires", role: "Développement" },
-      { name: "Enotify", d: "Gestion et envoi de SMS et d'e-mails", role: "Développement" },
-      { name: "Gproj", d: "Gestion des projets et suivi d'évaluation", role: "Développement" },
-      { name: "PowerProject", d: "Gestion et suivi de projet, exports Excel", role: "Développement" },
-    ],
     illus: {
       user: "usager",
       platforms: "35 plateformes",
@@ -183,6 +177,8 @@ const en: typeof fr = {
     networks: "Networks",
     write: "Send an e-mail",
     progress: "Reading progress",
+    stack: "Technologies",
+    features: "Features",
   },
   hero: {
     lead: "Over five years at IT Centrex: intern, Java / Spring Boot developer, then project manager since March 2025. I start from the client's needs, turn business rules into technical solutions and lead the team all the way to production.",
@@ -234,6 +230,8 @@ const en: typeof fr = {
     outbound: "outbound",
     core: ["Domain", "business rules"],
     ports: "ports: use cases and repositories",
+    cycleTitle: "Project lifecycle",
+    moreTitle: "Beyond the hexagon",
     delivery: "delivery: GitHub Actions · testing · go-live",
     nodes: {
       web: ["Screens", "JSF · PrimeFaces"],
@@ -287,16 +285,6 @@ const en: typeof fr = {
       },
     ],
     othersTitle: "Other work",
-    others: [
-      { name: "SMS Banking", d: "SMS module of the BDT Online bank", role: "Design and delivery" },
-      { name: "ApiExecutor", d: "Generic API call engine (OAuth2, API key)", role: "Design and development" },
-      { name: "DataSync", d: "Data replication between heterogeneous databases", role: "Design and development" },
-      { name: "Unic Digital Proxy", d: "Digital banking services", role: "Development" },
-      { name: "SynotaV3", d: "Company rating for bank loans", role: "Development" },
-      { name: "Enotify", d: "Managing and sending SMS and e-mails", role: "Development" },
-      { name: "Gproj", d: "Project management and assessment tracking", role: "Development" },
-      { name: "PowerProject", d: "Project management and tracking, Excel exports", role: "Development" },
-    ],
     illus: {
       user: "user",
       platforms: "35 platforms",
@@ -324,3 +312,9 @@ const en: typeof fr = {
 
 export type V2 = typeof fr;
 export const v2 = { fr, en };
+
+// La v3 reprend les mêmes textes, à une autre adresse.
+export const v3: { fr: V2; en: V2 } = {
+  fr: { ...fr, path: "/v3", switchHref: "/en/v3" },
+  en: { ...en, path: "/en/v3", switchHref: "/v3" },
+};

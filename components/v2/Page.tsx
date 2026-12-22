@@ -1,4 +1,6 @@
 import CopyMail from "@/components/CopyMail";
+import Roadmap from "@/components/Roadmap";
+import { MvcDiagram, PmFlow, ProfileDiagram, ProjectSchema, ToolSchema } from "@/components/Sections";
 import Year from "@/components/Year";
 import Chrome from "@/components/v2/Chrome";
 import Expertise from "@/components/v2/Expertise";
@@ -7,11 +9,46 @@ import Motion from "@/components/v2/Motion";
 import type { Content } from "@/lib/content";
 import type { V2 } from "@/lib/v2";
 
+export type Variant = "v2" | "v3";
+
 function Label({ children }: { children: React.ReactNode }) {
   return <p className="v2-label pt-2">{children}</p>;
 }
 
-/* Fond de l'accueil : un circuit discret dont les nœuds portent la pile technique. */
+function Tags({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-1.5">
+      {items.map((x) => (
+        <li key={x} className="v2-tag">
+          {x}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Dashes({ items }: { items: string[] }) {
+  return (
+    <ul className="grid gap-2.5">
+      {items.map((pt) => (
+        <li
+          key={pt}
+          className="relative pl-6 leading-relaxed v2-muted before:absolute before:top-[0.75em] before:left-0 before:h-px before:w-3 before:bg-[var(--v-accent)]"
+        >
+          {pt}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const Download = () => (
+  <svg viewBox="0 0 24 24" aria-hidden>
+    <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
+  </svg>
+);
+
+/* Fond de l'accueil (v2) : un circuit discret dont les nœuds portent la pile technique. */
 function HeroCircuit({ nodes }: { nodes: string[] }) {
   const pts: [number, number][] = [
     [120, 90],
@@ -46,8 +83,17 @@ function HeroCircuit({ nodes }: { nodes: string[] }) {
   );
 }
 
-export default function V2Page({ c, t }: { c: Content; t: V2 }) {
+export default function V2Page({ c, t, variant = "v2" }: { c: Content; t: V2; variant?: Variant }) {
   const p = c.person;
+  const v3 = variant === "v3";
+  // Habillage des blocs : filet fin en v2, carte en v3
+  const block = v3 ? "v3-card p-6" : "border-t pt-5 v2-rule";
+  const figure = v3 ? "v3-card p-4" : "v2-blueprint p-4";
+  const featuredStack = (illus: string) =>
+    c.projects.find((x) => x.featured && x.name.toLowerCase().includes(illus))?.stack ?? [];
+  const others = c.projects.filter((x) => !x.featured);
+  const arch = c.skillsHead.arch;
+
   return (
     <>
       <a
@@ -61,36 +107,75 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
       <main id="contenu">
         {/* ===== Accueil ===== */}
         <section id="top" className="relative isolate flex min-h-[88svh] items-center overflow-hidden pt-28 pb-20">
-          <HeroCircuit nodes={t.hero.nodes} />
-          <div className="v2-wrap relative">
-            <div data-h="id">
-              <p className="v2-head text-[1.05rem] font-semibold">{p.fullName}</p>
-              <p className="mt-1 text-[0.95rem] v2-muted">
-                {p.role} <span className="v2-faint">/</span> {p.subRole}
+          {!v3 && <HeroCircuit nodes={t.hero.nodes} />}
+          <div className={`v2-wrap relative ${v3 ? "grid items-center gap-14 lg:grid-cols-[1.35fr_1fr]" : ""}`}>
+            <div>
+              <div data-h="id">
+                <p className="mb-7 inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[0.82rem] v2-rule v2-muted">
+                  <span className="dot-pulse size-2 rounded-full bg-green-500" />
+                  {c.hero.available}
+                </p>
+                <p className="v2-head text-[1.05rem] font-semibold">{p.fullName}</p>
+                <p className="mt-1 text-[0.95rem] v2-muted">
+                  {p.role} <span className="v2-faint">/</span> {p.subRole}
+                </p>
+              </div>
+              <h1
+                data-h="title"
+                className={`v2-head mt-8 font-semibold leading-[1.06] tracking-[-0.03em] ${
+                  v3 ? "max-w-[14em] [font-size:clamp(2.2rem,4.8vw,3.8rem)]" : "max-w-[13em] [font-size:clamp(2.3rem,5.6vw,4.4rem)]"
+                }`}
+              >
+                {t.hero.title}
+              </h1>
+              <p data-h="lead" className="mt-7 max-w-[40em] text-[1.08rem] leading-relaxed v2-muted">
+                {t.hero.lead}
+              </p>
+              <div data-h="cta" className="mt-9 flex flex-wrap items-center gap-3">
+                <a className="v2-btn v2-btn-primary" href="#projets">
+                  {t.hero.cta}
+                </a>
+                <a className="v2-btn" href={c.hero.cvHref} download>
+                  <Download />
+                  {c.hero.ctaCv}
+                </a>
+                <a className="v2-btn border-transparent" href="#contact">
+                  {c.hero.ctaContact}
+                </a>
+              </div>
+              <p className="v2-mono mt-8 flex items-center gap-2 text-[0.82rem] v2-faint">
+                <svg viewBox="0 0 24 24" aria-hidden className="size-4 fill-none stroke-current [stroke-width:1.8]">
+                  <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                {p.location}
               </p>
             </div>
-            <h1 data-h="title" className="v2-head mt-8 max-w-[13em] font-semibold leading-[1.06] tracking-[-0.03em] [font-size:clamp(2.3rem,5.6vw,4.4rem)]">
-              {t.hero.title}
-            </h1>
-            <p data-h="lead" className="mt-7 max-w-[40em] text-[1.08rem] leading-relaxed v2-muted">
-              {t.hero.lead}
-            </p>
-            <div data-h="cta" className="mt-9 flex flex-wrap items-center gap-3">
-              <a className="v2-btn v2-btn-primary" href="#projets">
-                {t.hero.cta}
-              </a>
-              <a className="v2-btn" href={c.hero.cvHref} download>
-                <svg viewBox="0 0 24 24" aria-hidden>
-                  <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
-                </svg>
-                {c.hero.ctaCv}
-              </a>
-              <a className="v2-btn border-transparent" href="#contact">
-                {c.hero.ctaContact}
-              </a>
-            </div>
+            {v3 && (
+              <div data-h="bg" aria-hidden className="hidden justify-items-center lg:grid">
+                <Roadmap steps={c.roadmapSteps} />
+              </div>
+            )}
           </div>
         </section>
+
+        {/* ===== Chiffres (v3) ===== */}
+        {v3 && (
+          <section aria-label={c.ui.statsLabel} className="border-t v2-rule">
+            <dl className="v2-wrap grid grid-cols-2 lg:grid-cols-4">
+              {c.stats.map((s, i) => (
+                <div
+                  key={s.value}
+                  data-v
+                  className={`py-8 v2-rule ${i % 2 ? "border-l pl-6" : ""} ${i === 2 ? "lg:border-l lg:pl-6" : ""} ${i >= 2 ? "max-lg:border-t" : ""}`}
+                >
+                  <dt className="v2-head text-[2rem] font-semibold">{s.value}</dt>
+                  <dd className="mt-1 text-[0.86rem] leading-snug v2-muted">{s.label.join(" ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
 
         {/* ===== Manifeste ===== */}
         <section id="manifeste" className="v2-section">
@@ -102,9 +187,9 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
                 <br />
                 <span className="v2-muted">{t.manifesto.titleB}</span>
               </h2>
-              <ol className="mt-16 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              <ol className={`mt-16 grid sm:grid-cols-2 lg:grid-cols-3 ${v3 ? "gap-4" : "gap-x-10 gap-y-12"}`}>
                 {t.manifesto.items.map((m, k) => (
-                  <li key={m.t} data-v className="flex gap-4">
+                  <li key={m.t} data-v className={`flex gap-4 ${v3 ? "v3-card p-6" : ""}`}>
                     <svg viewBox="0 0 32 32" className="vd mt-0.5 size-8 shrink-0" aria-hidden>
                       <polygon className="hex-i" points="16,2 28,9 28,23 16,30 4,23 4,9" />
                       <text className="t2" x="16" y="20" style={{ fill: "var(--v-accent)" }}>{k + 1}</text>
@@ -124,33 +209,59 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
         <section id="profil" className="v2-section">
           <div className="v2-wrap v2-grid">
             <Label>{t.profile.kicker}</Label>
-            <h2 data-v className="v2-h2 max-w-[16em]">{t.profile.title}</h2>
+            <h2 data-v className="v2-h2 max-w-[16em]">{v3 ? c.profile.title : t.profile.title}</h2>
           </div>
-          <div className="v2-wrap v2-grid mt-14">
-            <dl className="grid grid-cols-2 gap-px self-start lg:grid-cols-1">
-              {t.profile.stats.map((s) => (
-                <div key={s.l} data-v className="border-t py-4 v2-rule">
-                  <dt className="v2-head text-[2rem] font-semibold">{s.v}</dt>
-                  <dd className="mt-1 text-[0.8rem] v2-faint">{s.l}</dd>
+          {v3 ? (
+            <div className="v2-wrap v2-grid mt-14">
+              <span />
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <div data-v>
+                  <p className="text-[1.04rem] leading-relaxed v2-muted">{c.profile.p1}</p>
+                  <p className="mt-4 text-[1.04rem] leading-relaxed v2-muted">{c.profile.p2}</p>
+                  <ul className="mt-7 grid gap-3">
+                    {c.values.map((v) => (
+                      <li key={v.title} className="rounded-r-xl border-l-2 border-[var(--v-accent)] bg-[var(--v-surface)] px-4.5 py-3.5 text-[0.95rem] v2-muted">
+                        <strong className="v2-head block font-semibold text-[var(--v-text)]">{v.title}</strong>
+                        {v.text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
-            </dl>
-            <div>
-              <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-                {t.profile.cards.map((cd) => (
-                  <div key={cd.t} data-v className="border-t pt-5 v2-rule">
-                    <h3 className="v2-head text-[1.08rem] font-semibold">{cd.t}</h3>
-                    <p className="mt-2.5 leading-relaxed v2-muted">{cd.d}</p>
-                  </div>
-                ))}
+                <figure data-v className={figure} aria-label={c.profile.diagramLabel}>
+                  <ProfileDiagram d={c.profile.diagram} />
+                </figure>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="v2-wrap v2-grid mt-14">
+              <dl className="grid grid-cols-2 gap-px self-start lg:grid-cols-1">
+                {t.profile.stats.map((s) => (
+                  <div key={s.l} data-v className="border-t py-4 v2-rule">
+                    <dt className="v2-head text-[2rem] font-semibold">{s.v}</dt>
+                    <dd className="mt-1 text-[0.8rem] v2-faint">{s.l}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="grid items-start gap-10 xl:grid-cols-[1fr_420px]">
+                <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+                  {t.profile.cards.map((cd) => (
+                    <div key={cd.t} data-v className={block}>
+                      <h3 className="v2-head text-[1.08rem] font-semibold">{cd.t}</h3>
+                      <p className="mt-2.5 leading-relaxed v2-muted">{cd.d}</p>
+                    </div>
+                  ))}
+                </div>
+                <figure data-v className={figure} aria-label={c.profile.diagramLabel}>
+                  <ProfileDiagram d={c.profile.diagram} />
+                </figure>
+              </div>
+            </div>
+          )}
           <div className="v2-wrap v2-grid mt-20">
             <h3 data-v className="v2-head text-[1.15rem] font-semibold">{t.profile.approachTitle}</h3>
-            <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className={`grid sm:grid-cols-2 lg:grid-cols-4 ${v3 ? "gap-4" : "gap-8"}`}>
               {t.profile.steps.map((s, k) => (
-                <li key={s.t} data-v>
+                <li key={s.t} data-v className={v3 ? "v3-card p-5" : ""}>
                   <span className="flex items-center gap-3">
                     <span className="v2-mono grid size-7 place-items-center rounded-full border text-[0.72rem] v2-accent [border-color:var(--v-accent)]">
                       {k + 1}
@@ -177,6 +288,25 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
           <div className="v2-wrap mt-14">
             <Expertise e={t.expertise} />
           </div>
+          <div className="v2-wrap v2-grid mt-20">
+            <h3 data-v className="v2-head text-[1.15rem] font-semibold">{t.expertise.moreTitle}</h3>
+            <div>
+              <div data-v className="max-w-[40em]">
+                <p className="v2-head text-[1.25rem] font-semibold">{c.skillsHead.craftTitle}</p>
+                <p className="mt-3 leading-relaxed v2-muted">{c.skillsHead.craftText}</p>
+              </div>
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
+                <figure data-v className={figure}>
+                  <figcaption className="v2-label mb-3">{arch.mvcTitle}</figcaption>
+                  <MvcDiagram a={arch} />
+                </figure>
+                <figure data-v className={figure}>
+                  <figcaption className="v2-label mb-3">{t.expertise.cycleTitle}</figcaption>
+                  <PmFlow steps={c.pmFlow} loop={c.skillsHead.pmLoop} />
+                </figure>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* ===== Parcours ===== */}
@@ -185,10 +315,10 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
             <Label>{t.experience.kicker}</Label>
             <h2 data-v className="v2-h2 max-w-[14em]">{t.experience.title}</h2>
           </div>
-          <ol className="v2-wrap mt-14">
+          <ol className={`v2-wrap mt-14 ${v3 ? "grid gap-4" : ""}`}>
             {c.experiences.map((x) => (
-              <li key={x.title} data-v className="v2-grid border-t py-10 v2-rule">
-                <div>
+              <li key={x.title} data-v className={`v2-grid ${v3 ? "" : "border-t py-10 v2-rule"}`}>
+                <div className={v3 ? "lg:pt-6" : ""}>
                   <p className="v2-mono flex items-center gap-2 text-[0.8rem]">
                     {x.current && <span className="size-1.5 rounded-full bg-[var(--v-accent)]" />}
                     {x.period}
@@ -199,15 +329,13 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
                     {x.badge ? ` · ${x.badge}` : ""}
                   </p>
                 </div>
-                <div>
-                  <h3 className="v2-head text-[1.45rem] font-semibold">{x.title}</h3>
-                  <ul className="mt-5 grid gap-2.5">
-                    {x.points.map((pt) => (
-                      <li key={pt} className="relative pl-6 leading-relaxed v2-muted before:absolute before:top-[0.75em] before:left-0 before:h-px before:w-3 before:bg-[var(--v-accent)]">
-                        {pt}
-                      </li>
-                    ))}
-                  </ul>
+                <div
+                  className={
+                    v3 ? `v3-card p-6 lg:p-7 ${x.current ? "v3-glow [border-color:color-mix(in_srgb,var(--v-accent)_55%,var(--v-rule))]" : ""}` : ""
+                  }
+                >
+                  <h3 className="v2-head mb-5 text-[1.45rem] font-semibold">{x.title}</h3>
+                  <Dashes items={x.points} />
                 </div>
               </li>
             ))}
@@ -223,9 +351,9 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
               <p className="mt-6 max-w-[38em] v2-muted">{t.projects.lead}</p>
             </div>
           </div>
-          <div className="v2-wrap mt-16 grid gap-20">
+          <div className={`v2-wrap mt-16 grid ${v3 ? "gap-6" : "gap-20"}`}>
             {t.projects.featured.map((f, k) => (
-              <article key={f.name} data-v className="grid items-center gap-10 lg:grid-cols-2">
+              <article key={f.name} data-v className={`grid items-center gap-10 lg:grid-cols-2 ${v3 ? "v3-card v3-glow p-6 lg:p-9" : ""}`}>
                 <div className={`v2-blueprint p-4 ${k % 2 ? "lg:order-2" : ""}`}>
                   {f.illus === "gimpay" && <GimpayIllus i={t.projects.illus} />}
                   {f.illus === "timeflow" && <TimeflowIllus i={t.projects.illus} />}
@@ -246,21 +374,78 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
                       <dd className="mt-1.5 text-[0.9rem] font-medium">{f.context}</dd>
                     </div>
                   </dl>
+                  <div className="mt-6">
+                    <Tags items={featuredStack(f.illus)} />
+                  </div>
                 </div>
               </article>
             ))}
           </div>
           <div className="v2-wrap mt-24">
             <h3 data-v className="v2-head text-[1.3rem] font-semibold">{t.projects.othersTitle}</h3>
-            <ul className="mt-6">
-              {t.projects.others.map((o) => (
-                <li key={o.name} data-v className="grid gap-1 border-t py-4.5 v2-rule md:grid-cols-[220px_1fr_260px] md:items-center md:gap-6">
-                  <span className="v2-head font-semibold">{o.name}</span>
-                  <span className="text-[0.94rem] v2-muted">{o.d}</span>
-                  <span className="v2-label md:text-right">{o.role}</span>
-                </li>
+            <div className={`mt-6 grid md:grid-cols-2 lg:grid-cols-3 ${v3 ? "gap-4" : "gap-x-8 gap-y-12"}`}>
+              {others.map((o) => (
+                <article key={o.name} data-v className={`flex flex-col ${v3 ? "v3-card p-6" : "border-t pt-6 v2-rule"}`}>
+                  <p className="v2-label mb-4">
+                    {o.tag} · {o.meta}
+                  </p>
+                  <ProjectSchema id={`v-${o.name}`} nodes={o.schema} />
+                  <h4 className="v2-head text-[1.35rem] font-semibold">{o.name}</h4>
+                  <p className="mt-2 text-[0.95rem] leading-relaxed v2-muted">{o.text}</p>
+                  <p className="mt-4 mb-5 text-[0.88rem]">
+                    <span className="v2-label">{t.ui.role}</span> {o.role}
+                  </p>
+                  <div className="mt-auto">
+                    <Tags items={o.stack} />
+                  </div>
+                </article>
               ))}
-            </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ===== Outils ===== */}
+        <section id="outils" className="v2-section">
+          <div className="v2-wrap v2-grid">
+            <Label>{c.toolsHead.kicker}</Label>
+            <div data-v>
+              <h2 className="v2-h2 max-w-[15em]">{c.toolsHead.title}</h2>
+              <p className="mt-6 max-w-[38em] v2-muted">{c.toolsHead.lead}</p>
+            </div>
+          </div>
+          <div className={`v2-wrap mt-16 grid ${v3 ? "gap-6" : "gap-20"}`}>
+            {c.tools.map((tool, k) => (
+              <article
+                key={tool.name}
+                data-v
+                className={`grid items-center gap-10 lg:grid-cols-[1fr_420px] ${v3 ? "v3-card v3-glow p-6 lg:p-9" : ""}`}
+              >
+                <div className={!v3 && k % 2 ? "lg:order-2" : ""}>
+                  <p className="v2-label">
+                    {tool.tag} · {tool.meta}
+                  </p>
+                  <h3 className="v2-head mt-3 text-[2.3rem] font-semibold leading-tight">{tool.name}</h3>
+                  <p className="mt-5 leading-relaxed v2-muted">{tool.text}</p>
+                  <p className="v2-label mt-7 mb-3">{t.ui.features}</p>
+                  <Dashes items={tool.features} />
+                  <dl className="mt-7 grid gap-6 border-t pt-5 sm:grid-cols-2 v2-rule">
+                    <div>
+                      <dt className="v2-label">{t.ui.role}</dt>
+                      <dd className="mt-1.5 text-[0.9rem] font-medium">{tool.role}</dd>
+                    </div>
+                    <div>
+                      <dt className="v2-label mb-2">{t.ui.stack}</dt>
+                      <dd>
+                        <Tags items={tool.stack} />
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+                <div className="v2-blueprint p-4 max-md:-mx-2 max-md:p-2">
+                  <ToolSchema id={`v-${tool.name}`} d={tool.schema} />
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -307,9 +492,7 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
                 </a>
                 <CopyMail email={p.email} label={c.ui.copy} copied={c.ui.copied} className="v2-btn cursor-pointer" />
                 <a className="v2-btn" href={c.hero.cvHref} download>
-                  <svg viewBox="0 0 24 24" aria-hidden>
-                    <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
-                  </svg>
+                  <Download />
                   {c.hero.ctaCv}
                 </a>
               </div>
@@ -337,7 +520,7 @@ export default function V2Page({ c, t }: { c: Content; t: V2 }) {
         </section>
       </main>
 
-      <footer className="mt-10 border-t py-8 pb-24 text-[0.86rem] v2-rule v2-muted md:pb-8">
+      <footer className="mt-10 border-t py-8 pb-24 text-[0.86rem] v2-rule v2-muted lg:pb-8">
         <div className="v2-wrap flex flex-wrap items-center justify-between gap-4">
           <p>
             © <Year /> {p.fullName} · {p.role}
